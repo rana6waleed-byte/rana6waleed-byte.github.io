@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ran &amp; Marcelin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Caveat:wght@500;600&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Quicksand', 'Noto Color Emoji', sans-serif;
+    background: #f6f1e8;
+    color: #5a4f47;
+    line-height: 1.6;
+    padding-bottom: 48px;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 0 18px; }
+
+  header {
+    text-align: center;
+    padding: 56px 18px 36px;
+    background: linear-gradient(180deg, #f9e8e8 0%, #f6f1e8 100%);
+  }
+  header h1 {
+    font-family: 'Caveat', 'Noto Color Emoji', cursive;
+    font-size: 44px;
+    font-weight: 600;
+    color: #8a5a68;
+  }
+  header p {
+    margin-top: 6px;
+    font-size: 15px;
+    color: #9a8b80;
+    letter-spacing: 0.4px;
+  }
+
+  section { margin-top: 40px; }
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #7a6a60;
+    margin-bottom: 4px;
+  }
+  .sub {
+    font-size: 13px;
+    color: #ab9c90;
+    margin-bottom: 16px;
+  }
+
+  /* Photos with dates */
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .polaroid {
+    background: #fff;
+    border-radius: 10px;
+    padding: 8px 8px 10px;
+    box-shadow: 0 3px 10px rgba(122, 106, 96, 0.12);
+  }
+  .polaroid:nth-child(odd) { transform: rotate(-1.6deg); }
+  .polaroid:nth-child(even) { transform: rotate(1.4deg); }
+  .polaroid .frame {
+    aspect-ratio: 1 / 1;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+  }
+  .polaroid:nth-child(1) .frame { background: #fbe4e4; }
+  .polaroid:nth-child(2) .frame { background: #e3eef7; }
+  .polaroid:nth-child(3) .frame { background: #e9f3e6; }
+  .polaroid:nth-child(4) .frame { background: #f3ecf7; }
+  .polaroid .date {
+    margin-top: 8px;
+    text-align: center;
+    font-family: 'Caveat', 'Noto Color Emoji', cursive;
+    font-size: 17px;
+    color: #8a7a6e;
+  }
+
+  /* Feelings */
+  .note {
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(122, 106, 96, 0.08);
+  }
+  .note .who {
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 4px;
+    letter-spacing: 0.3px;
+  }
+  .note p { font-size: 14.5px; }
+  .note.ran { background: #fce9ec; }
+  .note.ran .who { color: #b06a7a; }
+  .note.marcelin { background: #e3eef7; }
+  .note.marcelin .who { color: #5f87a8; }
+  .note.us { background: #eef3e4; }
+  .note.us .who { color: #7d9463; }
+
+  /* Songs */
+  .song {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(122, 106, 96, 0.08);
+  }
+  .song .disc {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .song:nth-child(1) .disc { background: #fbe4e4; }
+  .song:nth-child(2) .disc { background: #e3eef7; }
+  .song:nth-child(3) .disc { background: #e9f3e6; }
+  .song .title { font-weight: 600; font-size: 14.5px; }
+  .song .artist { font-size: 12.5px; color: #ab9c90; }
+
+  /* Watchlist */
+  .watch {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(122, 106, 96, 0.08);
+  }
+  .watch .check {
+    width: 22px; height: 22px;
+    border-radius: 7px;
+    border: 2px solid #d8c9bd;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .watch.done .check { background: #a8c69f; border-color: #a8c69f; }
+  .watch.done .name { text-decoration: line-through; color: #ab9c90; }
+  .watch .name { font-weight: 600; font-size: 14.5px; }
+  .watch .tag { font-size: 12px; color: #ab9c90; }
+
+  footer {
+    margin-top: 48px;
+    text-align: center;
+    font-size: 12.5px;
+    color: #b3a599;
+    padding: 0 30px;
+  }
+  footer .heart { color: #c98a97; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ran 🤍 Marcelin</h1>
+  <p>all our little memories in one place</p>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2>📸 Our photos</h2>
+    <p class="sub">every picture with its date, so we never forget</p>
+    <div class="photos">
+      <div class="polaroid"><div class="frame">🖼️</div><div class="date">add a date…</div></div>
+      <div class="polaroid"><div class="frame">🖼️</div><div class="date">add a date…</div></div>
+      <div class="polaroid"><div class="frame">🖼️</div><div class="date">add a date…</div></div>
+      <div class="polaroid"><div class="frame">🖼️</div><div class="date">add a date…</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>💌 Our feelings</h2>
+    <p class="sub">little notes we write to each other</p>
+    <div class="note ran">
+      <div class="who">from Ran</div>
+      <p>write something from your heart here…</p>
+    </div>
+    <div class="note marcelin">
+      <div class="who">from Marcelin</div>
+      <p>and something from Marcelin's heart here…</p>
+    </div>
+    <div class="note us">
+      <div class="who">a moment we never forget</div>
+      <p>that one day, that one laugh…</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎵 Our favorite songs</h2>
+    <p class="sub">the soundtrack of us</p>
+    <div class="song">
+      <div class="disc">♪</div>
+      <div><div class="title">Song title</div><div class="artist">Artist</div></div>
+    </div>
+    <div class="song">
+      <div class="disc">♪</div>
+      <div><div class="title">Song title</div><div class="artist">Artist</div></div>
+    </div>
+    <div class="song">
+      <div class="disc">♪</div>
+      <div><div class="title">Song title</div><div class="artist">Artist</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>📺 Our watchlist</h2>
+    <p class="sub">series we want to watch together — check them off as we go</p>
+    <div class="watch done">
+      <div class="check">✓</div>
+      <div><div class="name">A series we finished</div><div class="tag">watched together ✓</div></div>
+    </div>
+    <div class="watch">
+      <div class="check"></div>
+      <div><div class="name">Series name</div><div class="tag">up next</div></div>
+    </div>
+    <div class="watch">
+      <div class="check"></div>
+      <div><div class="name">Series name</div><div class="tag">on the list</div></div>
+    </div>
+    <div class="watch">
+      <div class="check"></div>
+      <div><div class="name">Series name</div><div class="tag">on the list</div></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  made with <span class="heart">♥</span> for Ran &amp; Marcelin<br>
+  send the real photos, dates, songs and series and they'll find their place here
+</footer>
+
+</body>
+</html>
