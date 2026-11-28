@@ -1,245 +1,622 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="vanilla" data-mode="light">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ran &amp; Marcelin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Caveat:wght@500;600&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Quicksand', 'Noto Color Emoji', sans-serif;
-    background: #f6f1e8;
-    color: #5a4f47;
-    line-height: 1.6;
-    padding-bottom: 48px;
-  }
-  .wrap { max-width: 480px; margin: 0 auto; padding: 0 18px; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 56px; transition: background .4s, color .4s; position: relative; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: var(--grain);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .5 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+  #app, #themes { position: relative; z-index: 1; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
 
-  header {
-    text-align: center;
-    padding: 56px 18px 36px;
-    background: linear-gradient(180deg, #f9e8e8 0%, #f6f1e8 100%);
-  }
-  header h1 {
-    font-family: 'Caveat', 'Noto Color Emoji', cursive;
-    font-size: 44px;
-    font-weight: 600;
-    color: #8a5a68;
-  }
-  header p {
-    margin-top: 6px;
-    font-size: 15px;
-    color: #9a8b80;
-    letter-spacing: 0.4px;
-  }
+  /* theme + mode picker */
+  #themes { position: fixed; top: 10px; right: 10px; z-index: 80; display: flex; align-items: center; gap: 7px; padding: 7px 10px; background: var(--card); border-radius: 3px; box-shadow: 0 1px 0 var(--line), 0 3px 10px var(--sh); }
+  #themes .dot { width: 17px; height: 17px; border-radius: 50%; border: 1px solid var(--line); cursor: pointer; padding: 0; transition: transform .12s; }
+  #themes .dot:hover { transform: scale(1.15); }
+  #themes .dot.on { outline: 2px solid var(--pa); outline-offset: 1px; }
+  #themes .sep { width: 1px; height: 16px; background: var(--line); margin: 0 3px; }
+  #modeBtn { font: 700 11px 'DM Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; background: none; color: var(--pa); border: 1px solid var(--pa); border-radius: 3px; padding: 3px 9px; cursor: pointer; transition: background .15s, color .15s; }
+  #modeBtn:hover { background: var(--pa); color: var(--onacc); }
 
-  section { margin-top: 40px; }
-  h2 {
-    font-size: 20px;
-    font-weight: 700;
-    color: #7a6a60;
-    margin-bottom: 4px;
-  }
-  .sub {
-    font-size: 13px;
-    color: #ab9c90;
-    margin-bottom: 16px;
-  }
+  /* intro */
+  #intro { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; align-items: center; justify-content: center; transition: transform 0.9s cubic-bezier(0.7, 0, 0.3, 1); }
+  #intro.gone { transform: translateY(-100%); pointer-events: none; }
+  .intro-inner { text-align: center; padding: 0 24px; }
+  .intro-names { font-family: 'Caveat', cursive; font-size: 58px; font-weight: 700; white-space: nowrap; color: var(--pa); }
+  .intro-names .n1, .intro-names .n2 { display: inline-block; opacity: 0; animation: fadeUp 0.8s ease forwards; }
+  .intro-names .n2 { animation-delay: 0.5s; }
+  .intro-names .amp { display: inline-block; color: var(--pm); opacity: 0; animation: ampPop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.25s forwards; }
+  .intro-tag { margin-top: 10px; font: italic 500 17px 'Playfair Display', serif; color: var(--muted); opacity: 0; animation: fadeUp 0.8s ease 0.9s forwards; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes ampPop { from { opacity: 0; transform: scale(0.2) rotate(-30deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }
 
-  /* Photos with dates */
-  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .polaroid {
-    background: #fff;
-    border-radius: 10px;
-    padding: 8px 8px 10px;
-    box-shadow: 0 3px 10px rgba(122, 106, 96, 0.12);
-  }
-  .polaroid:nth-child(odd) { transform: rotate(-1.6deg); }
-  .polaroid:nth-child(even) { transform: rotate(1.4deg); }
-  .polaroid .frame {
-    aspect-ratio: 1 / 1;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 30px;
-  }
-  .polaroid:nth-child(1) .frame { background: #fbe4e4; }
-  .polaroid:nth-child(2) .frame { background: #e3eef7; }
-  .polaroid:nth-child(3) .frame { background: #e9f3e6; }
-  .polaroid:nth-child(4) .frame { background: #f3ecf7; }
-  .polaroid .date {
-    margin-top: 8px;
-    text-align: center;
-    font-family: 'Caveat', 'Noto Color Emoji', cursive;
-    font-size: 17px;
-    color: #8a7a6e;
-  }
+  header { text-align: center; padding: 74px 18px 22px; }
+  header h1 { font-family: 'Caveat', cursive; font-size: 62px; font-weight: 700; line-height: 1.05; color: var(--pa); transform: rotate(-1.5deg); }
+  header h1 .amp { color: var(--pm); }
+  header p { margin-top: 8px; font: italic 500 17px 'Playfair Display', serif; color: var(--muted); }
 
-  /* Feelings */
-  .note {
-    border-radius: 14px;
-    padding: 14px 16px;
-    margin-bottom: 12px;
-    box-shadow: 0 2px 8px rgba(122, 106, 96, 0.08);
-  }
-  .note .who {
-    font-weight: 700;
-    font-size: 13px;
-    margin-bottom: 4px;
-    letter-spacing: 0.3px;
-  }
-  .note p { font-size: 14.5px; }
-  .note.ran { background: #fce9ec; }
-  .note.ran .who { color: #b06a7a; }
-  .note.marcelin { background: #e3eef7; }
-  .note.marcelin .who { color: #5f87a8; }
-  .note.us { background: #eef3e4; }
-  .note.us .who { color: #7d9463; }
+  section { margin-top: 52px; }
+  h2 { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: var(--pa); margin-bottom: 26px; display: flex; align-items: center; gap: 16px; cursor: pointer; user-select: none; line-height: 1.2; }
+  h2::after { content: ''; order: 1; flex: 1; height: 2px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--pa) 38%, transparent) 0 10px, transparent 10px 16px); }
+  h2 .more { order: 2; font: 500 12px 'DM Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  h2 .more:empty { display: none; }
+  h2 .more::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+  h2 .more.open::after { transform: rotate(-135deg) translateY(-1px); }
 
-  /* Songs */
-  .song {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: #fff;
-    border-radius: 12px;
-    padding: 10px 14px;
-    margin-bottom: 10px;
-    box-shadow: 0 2px 8px rgba(122, 106, 96, 0.08);
-  }
-  .song .disc {
-    width: 38px; height: 38px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 16px;
-    flex-shrink: 0;
-  }
-  .song:nth-child(1) .disc { background: #fbe4e4; }
-  .song:nth-child(2) .disc { background: #e3eef7; }
-  .song:nth-child(3) .disc { background: #e9f3e6; }
-  .song .title { font-weight: 600; font-size: 14.5px; }
-  .song .artist { font-size: 12.5px; color: #ab9c90; }
+  /* photos */
+  .photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 14px; align-items: flex-start; }
+  .polaroid { width: calc(50% - 8px); background: var(--paper); padding: 8px 8px 10px; box-shadow: 0 2px 3px var(--sh), 0 10px 18px -8px var(--sh); position: relative; animation: fadeUp 0.4s ease; }
+  .polaroid:nth-child(odd) { transform: rotate(-2.2deg); }
+  .polaroid:nth-child(even) { transform: rotate(1.8deg) translateY(10px); }
+  .polaroid:nth-child(3n) { transform: rotate(-.8deg); }
+  .polaroid::before { content: ""; position: absolute; top: -11px; left: 50%; width: 76px; height: 22px; margin-left: -38px; background: color-mix(in srgb, var(--pm) 62%, transparent); transform: rotate(-3deg); z-index: 2; }
+  .polaroid:nth-child(even)::before { background: color-mix(in srgb, var(--card) 88%, transparent); transform: rotate(3deg); }
+  .polaroid .frame { aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; background: var(--card); overflow: hidden; }
+  .polaroid .frame img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(.14) saturate(.92); }
+  .polaroid .date { margin-top: 6px; text-align: center; font-family: 'Caveat', cursive; font-weight: 600; font-size: 20px; line-height: 1.2; color: var(--text); word-break: break-word; }
+  .photoph { font-size: 13px !important; color: var(--muted2); letter-spacing: .5px; }
 
-  /* Watchlist */
-  .watch {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: #fff;
-    border-radius: 12px;
-    padding: 12px 14px;
-    margin-bottom: 10px;
-    box-shadow: 0 2px 8px rgba(122, 106, 96, 0.08);
-  }
-  .watch .check {
-    width: 22px; height: 22px;
-    border-radius: 7px;
-    border: 2px solid #d8c9bd;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 13px;
-    color: #fff;
-    flex-shrink: 0;
-  }
-  .watch.done .check { background: #a8c69f; border-color: #a8c69f; }
-  .watch.done .name { text-decoration: line-through; color: #ab9c90; }
-  .watch .name { font-weight: 600; font-size: 14.5px; }
-  .watch .tag { font-size: 12px; color: #ab9c90; }
+  .del { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; border: none; background: color-mix(in srgb, var(--text) 62%, var(--card)); color: var(--onacc); font-size: 13px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: .8; z-index: 3; transition: opacity .15s, transform .1s; }
+  .del:hover { opacity: 1; transform: scale(1.1); }
 
-  footer {
-    margin-top: 48px;
-    text-align: center;
-    font-size: 12.5px;
-    color: #b3a599;
-    padding: 0 30px;
+  /* add panels */
+  .addcard { margin: 30px auto 0; max-width: 680px; background: var(--card); padding: 14px 16px; box-shadow: 0 2px 3px var(--sh); animation: fadeUp 0.4s ease; }
+  .addcard .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .addcard input[type="text"], .addcard select, .addcard textarea { font-family: inherit; font-size: 14px; color: var(--text); background: var(--paper); border: 1px solid var(--line); border-radius: 3px; padding: 9px 11px; outline: none; flex: 1; min-width: 120px; transition: border-color .15s; }
+  .addcard textarea { width: 100%; resize: vertical; min-height: 64px; }
+  .addcard input:focus, .addcard select:focus, .addcard textarea:focus { border-color: var(--pa); }
+  input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
+  .btn, .filebtn { display: inline-block; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: .04em; border: none; border-radius: 3px; padding: 10px 20px; cursor: pointer; background: var(--pa); color: var(--onacc); transition: background .15s, opacity .15s, transform .1s, box-shadow .15s, filter .15s; }
+  .filebtn input { display: none; }
+  .btn:disabled { opacity: .42; cursor: default; }
+  .btn:not(:disabled):hover, .filebtn:hover { filter: brightness(1.12); box-shadow: 0 3px 10px var(--sh); transform: translateY(-1px); }
+  .btn:not(:disabled):active, .filebtn:active { transform: translateY(1px); box-shadow: none; filter: brightness(.95); }
+  .empty { color: var(--muted2); font-size: 14px; font-style: italic; }
+
+  /* feelings: paper slips */
+  #notes { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
+  .note { position: relative; background: var(--ranbg); padding: 13px 40px 13px 34px; box-shadow: 0 2px 3px var(--sh), 0 8px 14px -8px var(--sh); animation: fadeUp 0.4s ease; cursor: pointer; transition: transform .2s; }
+  .note:nth-child(3n+1) { transform: rotate(-.9deg); }
+  .note:nth-child(3n+2) { transform: rotate(1deg); }
+  .note:nth-child(3n) { transform: rotate(-.4deg); }
+  .note::before { content: ""; position: absolute; left: 20px; top: 0; bottom: 0; width: 1px; background: var(--rantx); opacity: .45; }
+  .note.marcelin { background: var(--marbg); } .note.marcelin::before { background: var(--martx); }
+  .note.us { background: var(--usbg); } .note.us::before { background: var(--ustx); }
+  .note.open { background-image: repeating-linear-gradient(transparent 0 27px, color-mix(in srgb, var(--text) 13%, transparent) 27px 28px); background-position: 0 6px; }
+  .note .who { display: flex; align-items: center; justify-content: space-between; }
+  .note .ntitle { font: 700 18px/1.25 'Playfair Display', serif; color: var(--text); }
+  .note .chev { width: 7px; height: 7px; flex-shrink: 0; margin-left: 10px; border-right: 2px solid var(--rantx); border-bottom: 2px solid var(--rantx); transform: rotate(45deg); margin-top: -3px; opacity: .8; transition: transform .2s; }
+  .note.marcelin .chev { border-color: var(--martx); } .note.us .chev { border-color: var(--ustx); }
+  .note.open .chev { transform: rotate(-135deg); margin-top: 3px; }
+  .note .nauthor { font: 700 11px 'DM Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--rantx); margin: 8px 0 2px; }
+  .note.marcelin .nauthor { color: var(--martx); } .note.us .nauthor { color: var(--ustx); }
+  .note p { font: 600 21px/28px 'Caveat', cursive; white-space: pre-wrap; word-break: break-word; color: var(--text); }
+
+  .mix { display: block; }
+
+  /* songs: ticket stubs */
+  #songs { counter-reset: s; }
+  .song { counter-increment: s; display: flex; align-items: center; flex-wrap: wrap; background: var(--paper); margin-bottom: 16px; box-shadow: 0 2px 3px var(--sh), 0 6px 12px -8px var(--sh); position: relative; animation: fadeUp 0.4s ease; overflow: hidden; }
+  .song .disc { align-self: stretch; width: 58px; flex-shrink: 0; display: grid; place-items: center; background: var(--pa); color: var(--onacc); border-right: 2px dashed color-mix(in srgb, var(--onacc) 60%, transparent); font: 700 22px 'Playfair Display', serif; }
+  .song .disc::before { content: counter(s); }
+  .song .disc:has(.bars)::before { display: none; }
+  .song .disc .dot { display: none; }
+  .song .disc .bars { width: 14px; height: 14px; display: block; background: linear-gradient(90deg, var(--onacc) 0 3px, transparent 3px 5px, var(--onacc) 5px 9px, transparent 9px 11px, var(--onacc) 11px 14px); }
+  .song .disc + div { flex: 1; min-width: 0; padding: 12px 16px; }
+  .song .title { font: 700 18px 'Playfair Display', serif; line-height: 1.3; }
+  .song .artist { font-size: 13px; color: var(--muted); }
+  .song.playable { cursor: pointer; }
+  .song .playicon { display: flex; align-items: center; margin-left: auto; margin-right: 38px; font-size: 22px; line-height: 1; color: var(--pa); }
+  .song .playicon .tri { width: 0; height: 0; border-left: 11px solid var(--pa); border-top: 7px solid transparent; border-bottom: 7px solid transparent; display: block; }
+  .song .player, .song .errmsg { flex-basis: calc(100% - 28px); margin: 0 14px 14px; }
+  .song .player iframe { width: 100%; border: 0; display: block; }
+  .song .player.sp iframe { height: 152px; }
+  .song .player.yt .ytbox { width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #000; }
+  .song .player.yt .ytbox iframe { width: 100%; height: 100%; }
+  .song .errmsg { font-size: 13px; line-height: 1.5; color: var(--text); background: var(--ranbg); padding: 10px 12px; }
+  .song .errmsg button { font-family: inherit; font-size: 12.5px; font-weight: 700; border: none; border-radius: 3px; padding: 6px 12px; margin: 8px 6px 0 0; cursor: pointer; background: var(--pa); color: var(--onacc); }
+  .song .editlink { background: none; border: none; color: var(--muted2); font-family: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; margin-left: 6px; }
+
+  /* series: film strip tiles */
+  #series { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  #series .empty { grid-column: 1 / -1; }
+  .watch { --tile: var(--film); --t: var(--onfilm); position: relative; display: flex; align-items: center; gap: 14px; background: var(--tile); color: var(--t); padding: 26px 44px 26px 16px; box-shadow: 0 2px 3px var(--sh); animation: fadeUp 0.4s ease; }
+  .watch::before, .watch::after { content: ""; position: absolute; left: 8px; right: 8px; height: 6px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--t) 62%, transparent) 0 8px, transparent 8px 16px); }
+  .watch::before { top: 8px; } .watch::after { bottom: 8px; }
+  .watch.watched { --tile: color-mix(in srgb, var(--pb) 84%, var(--text)); --t: var(--onacc); }
+  .watch.loved { --tile: var(--pa); --t: var(--onacc); }
+  .watch .check { width: 24px; height: 24px; border-radius: 3px; border: 2px solid color-mix(in srgb, var(--t) 70%, transparent); display: flex; align-items: center; justify-content: center; color: var(--tile); flex-shrink: 0; cursor: pointer; user-select: none; transition: transform .1s; }
+  .watch .check:hover { transform: scale(1.08); }
+  .watch.watched .check, .watch.loved .check { background: var(--t); border-color: var(--t); }
+  .watch .check svg { display: block; }
+  .watch .name { font: 700 17px/1.25 'Playfair Display', serif; color: var(--t); }
+  .watch .tag { font: 600 19px/1.1 'Caveat', cursive; color: color-mix(in srgb, var(--t) 78%, transparent); }
+  .watch .del { top: 14px; background: color-mix(in srgb, var(--t) 28%, transparent); color: var(--t); }
+
+  footer { margin-top: 64px; text-align: center; font: 700 24px 'Caveat', cursive; color: var(--pa); padding: 0 30px; line-height: 1.3; }
+  #logout { background: none; border: none; color: var(--muted2); font-family: 'DM Sans', sans-serif; font-size: 12.5px; cursor: pointer; margin-top: 12px; text-decoration: underline; }
+
+  /* login */
+  #login { position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; background: var(--bg); padding: 24px; }
+  #login.show { display: flex; }
+  .loginbox { position: relative; background: var(--paper); padding: 30px 24px 26px; max-width: 340px; width: 100%; text-align: center; box-shadow: 0 2px 3px var(--sh), 0 14px 26px -10px var(--sh); transform: rotate(-.8deg); }
+  .loginbox::before { content: ""; position: absolute; top: -11px; left: 50%; width: 84px; height: 22px; margin-left: -42px; background: color-mix(in srgb, var(--pm) 62%, transparent); transform: rotate(-3deg); }
+  .loginbox h2 { display: block; font-family: 'Caveat', cursive; font-weight: 700; font-size: 44px; color: var(--pa); margin-bottom: 4px; cursor: default; }
+  .loginbox h2::after { display: none; }
+  .loginbox p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+  .loginbox input { width: 100%; font-family: inherit; font-size: 15px; padding: 10px 12px; border-radius: 3px; border: 1px solid var(--line); background: var(--bg); color: var(--text); outline: none; margin-bottom: 10px; text-align: center; }
+  .loginbox input:focus { border-color: var(--pa); }
+  #loginErr { color: var(--rantx); font-size: 13px; min-height: 18px; margin-top: 8px; }
+  #app.locked { display: none; }
+  #banner { display: none; background: var(--card); color: var(--text); text-align: center; font-size: 13px; padding: 8px 14px; position: relative; z-index: 1; }
+  #banner.show { display: block; }
+
+  @media (min-width: 560px) { #series { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 700px) {
+    .wrap { padding: 0 40px; }
+    header { padding: 56px 18px 30px; }
+    header h1 { font-size: 98px; }
+    header p { font-size: 19px; }
+    h2 { font-size: 36px; }
+    .photos { gap: 34px 26px; }
+    .polaroid { width: 210px; padding: 12px 12px 14px; }
+    .polaroid .date { font-size: 22px; }
+    #notes { grid-template-columns: 1fr 1fr; gap: 26px; }
+    .intro-names { font-size: 96px; }
   }
-  footer .heart { color: #c98a97; }
+  @media (min-width: 1000px) {
+    #notes { grid-template-columns: repeat(3, 1fr); }
+    .polaroid { width: 230px; }
+    .mix { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    #series { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 430px) { h2 { font-size: 26px; gap: 10px; } .intro-names { font-size: 50px; } #themes { top: 6px; right: 6px; gap: 5px; padding: 6px 8px; } #themes .dot { width: 15px; height: 15px; } }
+
+  /* colour system: every theme sets 6 values per mode, the rest is derived */
+  html {
+    --onfilm: #F3EADF; --grain: .55;
+    --line: color-mix(in srgb, var(--text) 18%, var(--card));
+    --muted: color-mix(in srgb, var(--text) 74%, var(--bg)); --muted2: color-mix(in srgb, var(--text) 58%, var(--bg));
+    --sh: color-mix(in srgb, var(--text) 30%, transparent);
+    --rantx: color-mix(in srgb, var(--pa) 86%, var(--text)); --martx: color-mix(in srgb, var(--pb) 86%, var(--text)); --ustx: color-mix(in srgb, var(--pm) 80%, var(--text));
+    --ranbg: color-mix(in srgb, var(--pa) 11%, var(--paper)); --marbg: color-mix(in srgb, var(--pb) 17%, var(--paper)); --usbg: color-mix(in srgb, var(--pm) 22%, var(--paper));
+  }
+  [data-mode="light"] { --paper: color-mix(in srgb, var(--bg) 72%, #fff); --onacc: #FBF6EE; --film: color-mix(in srgb, var(--text) 86%, var(--bg)); }
+  [data-mode="dark"] { --paper: color-mix(in srgb, var(--card) 86%, var(--text)); --onacc: color-mix(in srgb, var(--bg) 88%, #000); --film: color-mix(in srgb, var(--bg) 78%, #000); --grain: .22; }
+
+  /* Vanilla & Wine (the starting palette) */
+  [data-theme="vanilla"][data-mode="light"] { --bg:#F5EFE6; --card:#E5D5C5; --text:#35252D; --pa:#713F49; --pm:#B58B82; --pb:#85764A; }
+  [data-theme="vanilla"][data-mode="dark"]  { --bg:#241A1F; --card:#35262D; --text:#F1E7DA; --pa:#CB9096; --pm:#B58B82; --pb:#C9A97A; }
+  [data-theme="wine"][data-mode="light"]    { --bg:#EDE2DB; --card:#D9C2BC; --text:#2E1C23; --pa:#5E2A3A; --pm:#A06E78; --pb:#86764F; }
+  [data-theme="wine"][data-mode="dark"]     { --bg:#1F1218; --card:#31202A; --text:#EFE0D6; --pa:#C77D8D; --pm:#A06A75; --pb:#C9A878; }
+  [data-theme="mocha"][data-mode="light"]   { --bg:#F1E8DC; --card:#E0CDB7; --text:#34261E; --pa:#6B4A36; --pm:#B08968; --pb:#6F6580; }
+  [data-theme="mocha"][data-mode="dark"]    { --bg:#211813; --card:#33261F; --text:#F0E3D4; --pa:#D2A07E; --pm:#B08968; --pb:#B4A8C6; }
+  [data-theme="plum"][data-mode="light"]    { --bg:#EDE3E6; --card:#D9C6CE; --text:#2D1D2B; --pa:#5B3350; --pm:#A27C95; --pb:#8E7548; }
+  [data-theme="plum"][data-mode="dark"]     { --bg:#1E1520; --card:#2E2132; --text:#EDE0E6; --pa:#BE8DB0; --pm:#957088; --pb:#CBAA78; }
+  [data-theme="clay"][data-mode="light"]    { --bg:#F3E6DA; --card:#E3C9B5; --text:#3A2620; --pa:#8A4B36; --pm:#C08B6F; --pb:#6B6680; }
+  [data-theme="clay"][data-mode="dark"]     { --bg:#231813; --card:#35261F; --text:#F2E3D6; --pa:#D99B80; --pm:#B67F63; --pb:#A9A4BF; }
+  [data-theme="fig"][data-mode="light"]     { --bg:#EEE6E4; --card:#D8C8C6; --text:#2F2023; --pa:#6A3340; --pm:#A87F85; --pb:#7C7556; }
+  [data-theme="fig"][data-mode="dark"]      { --bg:#1D1416; --card:#2D2023; --text:#EBDEDA; --pa:#C98390; --pm:#9D747B; --pb:#BDB080; }
+  [data-theme="honey"][data-mode="light"]   { --bg:#F6EDDC; --card:#E6D3AE; --text:#3A2A1E; --pa:#7A4A2A; --pm:#B8914F; --pb:#7A5A6A; }
+  [data-theme="honey"][data-mode="dark"]    { --bg:#231A12; --card:#35291C; --text:#F3E7D2; --pa:#DDA56A; --pm:#B8914F; --pb:#C49BAE; }
+  [data-theme="ink"][data-mode="light"]     { --bg:#ECE8E6; --card:#D6CFCD; --text:#251F26; --pa:#3F3340; --pm:#8C7F8A; --pb:#8A6A4E; }
+  [data-theme="ink"][data-mode="dark"]      { --bg:#17141A; --card:#262029; --text:#E9E3E4; --pa:#BDA9C0; --pm:#8C7F8A; --pb:#C7A07C; }
 </style>
 </head>
 <body>
 
+<div id="themes"></div>
+<div id="intro">
+  <div class="intro-inner">
+    <div class="intro-names"><span class="n1">Ran</span> <span class="amp">&amp;</span> <span class="n2">Marcelin</span></div>
+    <div class="intro-tag">our little corner</div>
+  </div>
+</div>
+
+<div id="login">
+  <form class="loginbox" id="loginForm">
+    <h2>Ran &amp; Marcelin</h2>
+    <p>our little place is locked.<br>type our secret passcode to come in</p>
+    <input type="password" id="pass" placeholder="passcode" autocomplete="current-password">
+    <button class="btn" id="loginBtn" type="submit" style="width:100%">open</button>
+    <div id="loginErr"></div>
+  </form>
+</div>
+<div id="banner">demo mode: the site is not connected yet, so nothing you add is saved</div>
+<div id="app" class="locked">
 <header>
-  <h1>Ran 🤍 Marcelin</h1>
+  <h1>Ran <span class="amp">&amp;</span> Marcelin</h1>
   <p>all our little memories in one place</p>
 </header>
 
 <div class="wrap">
 
   <section>
-    <h2>📸 Our photos</h2>
-    <p class="sub">every picture with its date, so we never forget</p>
-    <div class="photos">
-      <div class="polaroid"><div class="frame">🖼️</div><div class="date">add a date…</div></div>
-      <div class="polaroid"><div class="frame">🖼️</div><div class="date">add a date…</div></div>
-      <div class="polaroid"><div class="frame">🖼️</div><div class="date">add a date…</div></div>
-      <div class="polaroid"><div class="frame">🖼️</div><div class="date">add a date…</div></div>
+    <h2 data-toggle="photos">Our photos<span class="more" id="more-photos"></span></h2>
+    <div class="photos" id="photos"></div>
+    <div class="addcard">
+      <div class="row">
+        <label class="filebtn">choose a photo<input type="file" id="photoFile" accept="image/*"></label>
+        <input type="text" id="photoDate" placeholder="the date or a little caption…">
+      </div>
     </div>
   </section>
 
   <section>
-    <h2>💌 Our feelings</h2>
-    <p class="sub">little notes we write to each other</p>
-    <div class="note ran">
-      <div class="who">from Ran</div>
-      <p>write something from your heart here…</p>
+    <h2 data-toggle="notes">Our feelings<span class="more" id="more-notes"></span></h2>
+    <div id="notes"></div>
+    <div class="addcard">
+      <div class="row">
+        <select id="noteWho">
+          <option value="ran">from Ran</option>
+          <option value="marcelin">from Marcelin</option>
+          <option value="us">a moment we never forget</option>
+        </select>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <input type="text" id="noteTitle" placeholder="a title for it">
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <textarea id="noteText" placeholder="write it from the heart…"></textarea>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn" id="noteAdd">add the note</button>
+      </div>
     </div>
-    <div class="note marcelin">
-      <div class="who">from Marcelin</div>
-      <p>and something from Marcelin's heart here…</p>
-    </div>
-    <div class="note us">
-      <div class="who">a moment we never forget</div>
-      <p>that one day, that one laugh…</p>
+  </section>
+
+  <div class="mix">
+  <section>
+    <h2 data-toggle="songs">Our favorite songs<span class="more" id="more-songs"></span></h2>
+    <div id="songs"></div>
+    <div class="addcard">
+      <div class="row">
+        <input type="text" id="songTitle" placeholder="song title">
+        <input type="text" id="songArtist" placeholder="artist">
+        <input type="text" id="songLink" placeholder="YouTube or Spotify link (optional)" style="flex-basis:100%">
+        <button class="btn" id="songAdd">add</button>
+      </div>
     </div>
   </section>
 
   <section>
-    <h2>🎵 Our favorite songs</h2>
-    <p class="sub">the soundtrack of us</p>
-    <div class="song">
-      <div class="disc">♪</div>
-      <div><div class="title">Song title</div><div class="artist">Artist</div></div>
-    </div>
-    <div class="song">
-      <div class="disc">♪</div>
-      <div><div class="title">Song title</div><div class="artist">Artist</div></div>
-    </div>
-    <div class="song">
-      <div class="disc">♪</div>
-      <div><div class="title">Song title</div><div class="artist">Artist</div></div>
+    <h2 data-toggle="series">Our series<span class="more" id="more-series"></span></h2>
+    <div id="series"></div>
+    <div class="addcard">
+      <div class="row">
+        <input type="text" id="seriesName" placeholder="series name">
+        <select id="seriesStatus">
+          <option value="list">on the list</option>
+          <option value="watched">watched together</option>
+          <option value="loved">we loved it</option>
+        </select>
+        <button class="btn" id="seriesAdd">add</button>
+      </div>
     </div>
   </section>
 
-  <section>
-    <h2>📺 Our watchlist</h2>
-    <p class="sub">series we want to watch together — check them off as we go</p>
-    <div class="watch done">
-      <div class="check">✓</div>
-      <div><div class="name">A series we finished</div><div class="tag">watched together ✓</div></div>
-    </div>
-    <div class="watch">
-      <div class="check"></div>
-      <div><div class="name">Series name</div><div class="tag">up next</div></div>
-    </div>
-    <div class="watch">
-      <div class="check"></div>
-      <div><div class="name">Series name</div><div class="tag">on the list</div></div>
-    </div>
-    <div class="watch">
-      <div class="check"></div>
-      <div><div class="name">Series name</div><div class="tag">on the list</div></div>
-    </div>
-  </section>
+  </div>
 
 </div>
 
 <footer>
-  made with <span class="heart">♥</span> for Ran &amp; Marcelin<br>
-  send the real photos, dates, songs and series and they'll find their place here
+  
+  made for Ran &amp; Marcelin, and all the little things we love<br>everything you add here is saved for both of us<br><button id="logout">lock it</button>
 </footer>
+</div>
+
+
+<script type="module">
+/* ====== PASTE YOUR FIREBASE SETTINGS HERE (from Firebase console > Project settings > Your apps) ====== */
+const firebaseConfig = {
+  apiKey: "AIzaSyBeJmKE4nziAfJiEGaq9aOkWryeUY5t1nk",
+  authDomain: "ran-marcelin.firebaseapp.com",
+  projectId: "ran-marcelin",
+  storageBucket: "ran-marcelin.firebasestorage.app",
+  messagingSenderId: "118414910955",
+  appId: "1:118414910955:web:cc012f0bcda47e22f3a5ae"
+};
+/* The shared login email you created in Firebase > Authentication > Users (the passcode is its password) */
+const SHARED_EMAIL = "ran.marcelin@example.com";
+/* ====================================================================================================== */
+
+const DEMO = firebaseConfig.apiKey.indexOf('PASTE') === 0 || SHARED_EMAIL.indexOf('PASTE') === 0;
+const $ = id => document.getElementById(id);
+const KINDS = ['photos', 'notes', 'songs', 'series'];
+let data = { photos: [], notes: [], songs: [], series: [] };
+let db = null, fb = null;
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function delBtn(kind, id) {
+  return '<button class="del" title="remove" data-del="' + kind + '" data-id="' + esc(id) + '">×</button>';
+}
+
+/* ---------- storage layer (Firebase, or in-memory demo) ---------- */
+let demoN = 0;
+async function addItem(kind, obj) {
+  if (DEMO) { data[kind].push(Object.assign({ id: 'd' + (++demoN), t: demoN }, obj)); renderAll(); return; }
+  await fb.addDoc(fb.collection(db, kind), Object.assign({}, obj, { createdAt: fb.serverTimestamp() }));
+}
+async function removeItem(kind, id) {
+  if (!confirm('Remove this for both of you?')) return;
+  if (DEMO) { data[kind] = data[kind].filter(x => x.id !== id); renderAll(); return; }
+  await fb.deleteDoc(fb.doc(db, kind, id));
+}
+async function updateItem(kind, id, patch) {
+  if (DEMO) { data[kind].forEach(x => { if (x.id === id) Object.assign(x, patch); }); renderAll(); return; }
+  await fb.updateDoc(fb.doc(db, kind, id), patch);
+}
+function safe(fn) { return function () { fn.apply(null, arguments).catch(function (e) { alert('Could not save. Check the internet and try again.\n' + (e && e.message || e)); }); }; }
+
+/* ---------- preview / show all ---------- */
+var LIMIT = { photos: 8, notes: 4, songs: 4, series: 4 };
+var showAll = { photos: false, notes: false, songs: false, series: false };
+function view(kind) {
+  var arr = data[kind], n = LIMIT[kind], more = $('more-' + kind);
+  if (arr.length <= n) { more.textContent = ''; more.className = 'more'; return arr; }
+  more.textContent = showAll[kind] ? 'show less' : 'see all ' + arr.length;
+  more.className = 'more' + (showAll[kind] ? ' open' : '');
+  return showAll[kind] ? arr : arr.slice(arr.length - n);
+}
+/* ---------- renderers ---------- */
+function renderPhotos() {
+  var html = '';
+  if (!data.photos.length) {
+    html = '<div class="polaroid"><div class="frame photoph">photo</div><div class="date">your photos here</div></div>' +
+           '<div class="polaroid"><div class="frame photoph">photo</div><div class="date">with their dates</div></div>';
+  }
+  view('photos').forEach(function (p) {
+    html += '<div class="polaroid">' + delBtn('photos', p.id) +
+      '<div class="frame"><img src="' + esc(p.src) + '" alt=""></div><div class="date">' + esc(p.date) + '</div></div>';
+  });
+  $('photos').innerHTML = html;
+}
+var WHO = { ran: 'from Ran', marcelin: 'from Marcelin', us: 'a moment we never forget' };
+var openNotes = {};
+function renderNotes() {
+  var vn = view('notes');
+  $('notes').innerHTML = vn.length ? vn.map(function (n) {
+    var w = WHO[n.who] ? n.who : 'us', open = !!openNotes[n.id];
+    var ttl = n.title || WHO[w];
+    return '<div class="note ' + w + (open ? ' open' : '') + '" data-note="' + esc(n.id) + '">' + delBtn('notes', n.id) +
+      '<div class="who"><span class="ntitle">' + esc(ttl) + '</span><span class="chev"></span></div>' +
+      (open ? '<div class="nauthor">' + WHO[w] + '</div><p>' + esc(n.text) + '</p>' : '') + '</div>';
+  }).join('') : '<div class="empty">no notes yet, write the first one</div>';
+}
+var playing = null, ytPlayer = null, ytErr = {};
+function embedFor(link) {
+  link = String(link || '').trim(); if (!link) return null;
+  var m = link.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|music\.youtube\.com\/watch\?(?:.*&)?v=)([A-Za-z0-9_-]{11})/);
+  if (m) return { kind: 'yt', id: m[1] };
+  m = link.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode|show|artist)\/([A-Za-z0-9]+)/);
+  if (m) return { kind: 'sp', url: 'https://open.spotify.com/embed/' + m[1] + '/' + m[2] };
+  return null;
+}
+var ytReady = null;
+function loadYT() {
+  if (ytReady) return ytReady;
+  ytReady = new Promise(function (res, rej) {
+    if (window.YT && window.YT.Player) return res();
+    window.onYouTubeIframeAPIReady = res;
+    var t = document.createElement('script'); t.src = 'https://www.youtube.com/iframe_api'; t.onerror = function () { ytReady = null; rej(); };
+    document.head.appendChild(t);
+    setTimeout(function () { if (!(window.YT && window.YT.Player)) { ytReady = null; rej(); } }, 10000);
+  });
+  return ytReady;
+}
+var ERR_TEXT = {
+  2: 'That link looks wrong. Tap "change link" and paste it again from YouTube > Share.',
+  5: 'Your browser could not play this video. Try again, or use another link for the song.',
+  100: 'This video was removed or is private. Tap "change link" and use another one.',
+  101: 'The owner of this video does not allow it to play outside YouTube.',
+  150: 'The owner of this video does not allow it to play outside YouTube.',
+  153: 'YouTube refused to play this one inside the site (the owner may have blocked it).'
+};
+function mountYT(songId, vid) {
+  var host = document.getElementById('yt-' + songId); if (!host) return;
+  loadYT().then(function () {
+    host.innerHTML = '<div id="ytp-' + songId + '"></div>';
+    ytPlayer = new YT.Player('ytp-' + songId, {
+      videoId: vid, width: '100%', height: '100%',
+      playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin },
+      events: {
+        onReady: function (e) { try { e.target.playVideo(); } catch (x) {} },
+        onError: function (e) { ytErr[songId] = e.data; renderSongs(); }
+      }
+    });
+  }).catch(function () { ytErr[songId] = 'net'; renderSongs(); });
+}
+function errBox(s) {
+  var c = ytErr[s.id]; if (!c) return '';
+  var t = c === 'net' ? 'The player could not load. Check the internet and tap the song again.' : (ERR_TEXT[c] || 'This video could not be played here.');
+  var extra = (c === 101 || c === 150 || c === 153 || c === 100) ? '<br>Fix: use a different upload of the same song. Official audio, lyric videos and "Topic" uploads usually work. A Spotify link works too.' : '';
+  return '<div class="errmsg">' + esc(t) + extra + '<br><button data-change="' + esc(s.id) + '">change link</button></div>';
+}
+function renderSongs() {
+  if (ytPlayer) { try { ytPlayer.destroy(); } catch (x) {} ytPlayer = null; }
+  var vs = view('songs');
+  $('songs').innerHTML = vs.length ? vs.map(function (s) {
+    var em = embedFor(s.link), open = em && playing === s.id, bad = open && em.kind === 'yt' && ytErr[s.id];
+    return '<div class="song' + (em ? ' playable' : '') + '"' + (em ? ' data-play="' + esc(s.id) + '"' : '') + '>' + delBtn('songs', s.id) +
+      '<div class="disc">' + (open ? '<i class="bars"></i>' : '<i class="dot"></i>') + '</div><div><div class="title">' + esc(s.title) +
+      '</div><div class="artist">' + esc(s.artist) + '</div></div>' + (em ? '<div class="playicon">' + (open ? '&times;' : '<i class="tri"></i>') + '</div>' : '') +
+      (open && em.kind === 'sp' ? '<div class="player sp"><iframe src="' + esc(em.url) + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>' : '') +
+      (open && em.kind === 'yt' && !bad ? '<div class="player yt"><div class="ytbox" id="yt-' + esc(s.id) + '"></div></div>' : '') +
+      (bad ? errBox(s) : '') + '</div>';
+  }).join('') : '<div class="empty">no songs yet, add the first one</div>';
+  var cur = data.songs.find(function (x) { return x.id === playing; });
+  var em2 = cur && embedFor(cur.link);
+  if (em2 && em2.kind === 'yt' && !ytErr[cur.id]) mountYT(cur.id, em2.id);
+}
+var TAGS = { list: 'on the list', watched: 'watched together', loved: 'we loved it' };
+var SVGC='<svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var SVGH='<svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.4 6 20.9l1.3-6.7-5-4.7 6.8-.8z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+var MARK = { list: '', watched: SVGC, loved: SVGH };
+function renderSeries() {
+  var vr = view('series');
+  $('series').innerHTML = vr.length ? vr.map(function (s) {
+    var st = TAGS[s.status] ? s.status : 'list';
+    return '<div class="watch ' + st + '">' + delBtn('series', s.id) + '<div class="check" data-cycle="' + esc(s.id) + '">' + MARK[st] +
+      '</div><div><div class="name">' + esc(s.name) + '</div><div class="tag">' + TAGS[st] + '</div></div></div>';
+  }).join('') : '<div class="empty">no series yet, add the first one</div>';
+}
+function renderAll() { renderPhotos(); renderNotes(); renderSongs(); renderSeries(); }
+
+/* ---------- add forms ---------- */
+$('noteAdd').addEventListener('click', safe(async function () {
+  var t = $('noteText').value.trim(); if (!t) return;
+  var ti = $('noteTitle').value.trim() || (t.length > 28 ? t.slice(0, 28) + '…' : t);
+  await addItem('notes', { who: $('noteWho').value, title: ti, text: t }); $('noteText').value = ''; $('noteTitle').value = '';
+}));
+$('songAdd').addEventListener('click', safe(async function () {
+  var t = $('songTitle').value.trim(); if (!t) return;
+  var lk = $('songLink').value.trim();
+  if (lk && !embedFor(lk)) { alert('That link is not a YouTube or Spotify link. Paste the link from the Share button, or leave it empty.'); return; }
+  await addItem('songs', { title: t, artist: $('songArtist').value.trim() || 'Unknown artist', link: lk });
+  $('songTitle').value = ''; $('songArtist').value = ''; $('songLink').value = '';
+}));
+$('seriesAdd').addEventListener('click', safe(async function () {
+  var n = $('seriesName').value.trim(); if (!n) return;
+  await addItem('series', { name: n, status: $('seriesStatus').value }); $('seriesName').value = '';
+}));
+$('photoFile').addEventListener('change', function (ev) {
+  var f = ev.target.files[0]; if (!f) return;
+  var caption = $('photoDate').value.trim() || 'a day to remember';
+  var reader = new FileReader();
+  reader.onload = function () {
+    var img = new Image();
+    img.onload = safe(async function () {
+      var max = 800, w = img.width, h = img.height;
+      if (w > max || h > max) { if (w >= h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      var q = 0.72, src = c.toDataURL('image/jpeg', q);
+      while (src.length > 700000 && q > 0.3) { q -= 0.1; src = c.toDataURL('image/jpeg', q); }
+      if (src.length > 900000) { alert('This photo is too big. Try another one.'); return; }
+      await addItem('photos', { src: src, date: caption });
+      $('photoDate').value = ''; ev.target.value = '';
+    });
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(f);
+});
+document.addEventListener('click', safe(async function (e) {
+  var ch = e.target.closest && e.target.closest('[data-change]');
+  if (ch) { var cid = ch.getAttribute('data-change'); var nl = prompt('Paste a YouTube or Spotify link for this song:'); if (nl === null) return; nl = nl.trim(); if (!embedFor(nl)) { alert('That is not a YouTube or Spotify link.'); return; } delete ytErr[cid]; await updateItem('songs', cid, { link: nl }); return; }
+  var pl = e.target.closest && e.target.closest('[data-play]');
+  if (pl && !e.target.closest('.del') && !e.target.closest('.player') && !e.target.closest('.errmsg')) { var pid = pl.getAttribute('data-play'); if (playing === pid) { playing = null; } else { playing = pid; delete ytErr[pid]; } renderSongs(); return; }
+  var tg = e.target.closest && e.target.closest('h2[data-toggle]');
+  if (tg) { var k = tg.getAttribute('data-toggle'); showAll[k] = !showAll[k]; renderAll(); return; }
+  var nt = e.target.closest && e.target.closest('[data-note]');
+  if (nt && !e.target.closest('.del')) { var nid = nt.getAttribute('data-note'); if (openNotes[nid]) delete openNotes[nid]; else openNotes[nid] = 1; renderNotes(); return; }
+  var d = e.target.closest && e.target.closest('[data-del]');
+  if (d) { await removeItem(d.getAttribute('data-del'), d.getAttribute('data-id')); return; }
+  var c = e.target.closest && e.target.closest('[data-cycle]');
+  if (c) {
+    var id = c.getAttribute('data-cycle'), s = data.series.find(function (x) { return x.id === id; }); if (!s) return;
+    var order = ['list', 'watched', 'loved'];
+    await updateItem('series', id, { status: order[(order.indexOf(s.status) + 1) % 3] });
+  }
+}));
+
+
+/* ---------- color themes (saved on each device) ---------- */
+var THEMES = [['vanilla','#F5EFE6','#713F49','Vanilla & Wine'],['wine','#EDE2DB','#5E2A3A','Wine'],['mocha','#F1E8DC','#6B4A36','Mocha'],['plum','#EDE3E6','#5B3350','Plum'],['clay','#F3E6DA','#8A4B36','Clay'],['fig','#EEE6E4','#6A3340','Fig'],['honey','#F6EDDC','#7A4A2A','Honey'],['ink','#ECE8E6','#3F3340','Ink']];
+var curTheme = 'vanilla', curMode = 'light';
+function setTheme(t) {
+  curTheme = t;
+  document.documentElement.setAttribute('data-theme', t);
+  try { localStorage.setItem('ranMarcelinTheme', t); } catch (e) {}
+  $('themes').querySelectorAll('button[data-t]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-t') === t); });
+}
+function setMode(m) {
+  curMode = m;
+  document.documentElement.setAttribute('data-mode', m);
+  try { localStorage.setItem('ranMarcelinMode', m); } catch (e) {}
+  var mb = $('modeBtn'); if (mb) { mb.textContent = m === 'dark' ? 'light' : 'dark'; mb.setAttribute('aria-label', 'switch to ' + (m === 'dark' ? 'light' : 'dark') + ' mode'); }
+}
+$('themes').innerHTML = THEMES.map(function (t) { return '<button class="dot" data-t="' + t[0] + '" title="' + t[3] + '" style="background:linear-gradient(135deg,' + t[1] + ' 50%,' + t[2] + ' 50%)"></button>'; }).join('') + '<span class="sep"></span><button id="modeBtn" type="button"></button>';
+$('themes').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'modeBtn') setMode(curMode === 'dark' ? 'light' : 'dark');
+  else if (b.getAttribute('data-t')) setTheme(b.getAttribute('data-t'));
+});
+var th0 = 'vanilla', md0 = 'light'; try { th0 = localStorage.getItem('ranMarcelinTheme') || 'vanilla'; md0 = localStorage.getItem('ranMarcelinMode') || 'light'; } catch (e) {}
+if (!THEMES.some(function (t) { return t[0] === th0; })) th0 = 'vanilla';
+if (md0 !== 'dark') md0 = 'light';
+setTheme(th0); setMode(md0);
+
+
+/* ---------- buttons light up when there is input ---------- */
+[['pass', 'loginBtn', 6], ['noteText', 'noteAdd', 1], ['songTitle', 'songAdd', 1], ['seriesName', 'seriesAdd', 1]].forEach(function (p) {
+  var inp = $(p[0]), btn = $(p[1]);
+  function upd() { btn.disabled = inp.value.trim().length < p[2]; }
+  inp.addEventListener('input', upd); inp.addEventListener('change', upd);
+  btn.disabled = true;
+  btn.addEventListener('click', function () { setTimeout(upd, 400); });
+  new MutationObserver(upd).observe(inp, { attributes: true, attributeFilter: ['value'] });
+  setInterval(upd, 500);
+});
+
+/* ---------- opening animation ---------- */
+var intro = $('intro');
+function closeIntro() { if (!intro) return; intro.classList.add('gone'); var i = intro; intro = null; setTimeout(function () { i.remove(); }, 1000); }
+setTimeout(closeIntro, 2600);
+intro.addEventListener('click', closeIntro);
+
+/* ---------- start ---------- */
+function unlock() { $('login').classList.remove('show'); $('app').classList.remove('locked'); }
+if (DEMO) {
+  $('banner').classList.add('show');
+  data.notes.push({ id: 'n1', who: 'ran', text: 'write something from your heart here…' }, { id: 'n2', who: 'marcelin', text: "and something from Marcelin's heart here…" });
+  data.songs.push({ id: 's1', title: 'Song title', artist: 'Artist' }, { id: 's2', title: 'Playable example', artist: 'Click me', link: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' });
+  data.series.push({ id: 'r1', name: 'A series we finished', status: 'watched' }, { id: 'r2', name: 'A series we loved', status: 'loved' }, { id: 'r3', name: 'Series name', status: 'list' });
+  for (var i = 1; i <= 6; i++) { data.notes.push({ id: 'dn' + i, who: i % 2 ? 'ran' : 'marcelin', title: 'Note title ' + i, text: 'text of note ' + i }); data.songs.push({ id: 'ds' + i, title: 'Song ' + i, artist: 'Artist' }); data.series.push({ id: 'dr' + i, name: 'Series ' + i, status: 'list' }); }
+  for (var j = 1; j <= 10; j++) data.photos.push({ id: 'dp' + j, src: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="#e9c9d0"/></svg>'), date: 'day ' + j });
+  renderAll(); unlock();
+} else {
+  const V = '10.12.2';
+  const A = await import('https://www.gstatic.com/firebasejs/' + V + '/firebase-app.js');
+  const AU = await import('https://www.gstatic.com/firebasejs/' + V + '/firebase-auth.js');
+  const FS = await import('https://www.gstatic.com/firebasejs/' + V + '/firebase-firestore.js');
+  fb = FS;
+  const app = A.initializeApp(firebaseConfig);
+  const auth = AU.getAuth(app);
+  db = FS.getFirestore(app);
+  let unsubs = [];
+  function listen() {
+    unsubs.forEach(function (u) { u(); }); unsubs = [];
+    KINDS.forEach(function (k) {
+      unsubs.push(FS.onSnapshot(FS.collection(db, k), function (snap) {
+        var arr = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+        arr.sort(function (a, b) { return (a.createdAt ? a.createdAt.seconds : 9e12) - (b.createdAt ? b.createdAt.seconds : 9e12); });
+        data[k] = arr; renderAll();
+      }, function (err) { console.error(err); }));
+    });
+  }
+  AU.onAuthStateChanged(auth, function (user) {
+    if (user) { unlock(); listen(); }
+    else { unsubs.forEach(function (u) { u(); }); unsubs = []; $('app').classList.add('locked'); $('login').classList.add('show'); }
+  });
+  $('loginForm').addEventListener('submit', async function (e) {
+    e.preventDefault(); $('loginErr').textContent = '';
+    try { await AU.signInWithEmailAndPassword(auth, SHARED_EMAIL, $('pass').value); $('pass').value = ''; }
+    catch (err) { $('loginErr').textContent = 'hmm, that is not it. try again'; }
+  });
+  $('logout').addEventListener('click', function () { AU.signOut(auth); });
+}
+</script>
+
 
 </body>
 </html>
