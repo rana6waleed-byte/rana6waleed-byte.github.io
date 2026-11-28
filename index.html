@@ -7,11 +7,11 @@
 <title>Ran &amp; Marcelin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playpen+Sans+Arabic:wght@400;600;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 56px; transition: background .4s, color .4s; position: relative; }
+  body { font-family: 'DM Sans', 'Playpen Sans Arabic', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 56px; transition: background .4s, color .4s; position: relative; }
   body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: var(--grain);
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .5 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
   #app, #themes { position: relative; z-index: 1; }
@@ -23,30 +23,30 @@
   #themes .dot:hover { transform: scale(1.15); }
   #themes .dot.on { outline: 2px solid var(--pa); outline-offset: 1px; }
   #themes .sep { width: 1px; height: 16px; background: var(--line); margin: 0 3px; }
-  #modeBtn { font: 700 11px 'DM Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; background: none; color: var(--pa); border: 1px solid var(--pa); border-radius: 3px; padding: 3px 9px; cursor: pointer; transition: background .15s, color .15s; }
+  #modeBtn { font: 700 11px 'DM Sans', 'Playpen Sans Arabic', sans-serif; letter-spacing: .12em; text-transform: uppercase; background: none; color: var(--pa); border: 1px solid var(--pa); border-radius: 3px; padding: 3px 9px; cursor: pointer; transition: background .15s, color .15s; }
   #modeBtn:hover { background: var(--pa); color: var(--onacc); }
 
   /* intro */
   #intro { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; align-items: center; justify-content: center; transition: transform 0.9s cubic-bezier(0.7, 0, 0.3, 1); }
   #intro.gone { transform: translateY(-100%); pointer-events: none; }
   .intro-inner { text-align: center; padding: 0 24px; }
-  .intro-names { font-family: 'Caveat', cursive; font-size: 58px; font-weight: 700; white-space: nowrap; color: var(--pa); }
+  .intro-names { font-family: 'Caveat', 'Playpen Sans Arabic', cursive; font-size: 58px; font-weight: 700; white-space: nowrap; color: var(--pa); }
   .intro-names .n1, .intro-names .n2 { display: inline-block; opacity: 0; animation: fadeUp 0.8s ease forwards; }
   .intro-names .n2 { animation-delay: 0.5s; }
   .intro-names .amp { display: inline-block; color: var(--pm); opacity: 0; animation: ampPop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.25s forwards; }
-  .intro-tag { margin-top: 10px; font: italic 500 17px 'Playfair Display', serif; color: var(--muted); opacity: 0; animation: fadeUp 0.8s ease 0.9s forwards; }
+  .intro-tag { margin-top: 10px; font: italic 500 17px 'Playfair Display', 'Playpen Sans Arabic', serif; color: var(--muted); opacity: 0; animation: fadeUp 0.8s ease 0.9s forwards; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes ampPop { from { opacity: 0; transform: scale(0.2) rotate(-30deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }
 
   header { text-align: center; padding: 74px 18px 22px; }
-  header h1 { font-family: 'Caveat', cursive; font-size: 62px; font-weight: 700; line-height: 1.05; color: var(--pa); transform: rotate(-1.5deg); }
+  header h1 { font-family: 'Caveat', 'Playpen Sans Arabic', cursive; font-size: 62px; font-weight: 700; line-height: 1.05; color: var(--pa); transform: rotate(-1.5deg); }
   header h1 .amp { color: var(--pm); }
-  header p { margin-top: 8px; font: italic 500 17px 'Playfair Display', serif; color: var(--muted); }
+  header p { margin-top: 8px; font: italic 500 17px 'Playfair Display', 'Playpen Sans Arabic', serif; color: var(--muted); }
 
   section { margin-top: 52px; }
-  h2 { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: var(--pa); margin-bottom: 26px; display: flex; align-items: center; gap: 16px; cursor: pointer; user-select: none; line-height: 1.2; }
+  h2 { font-family: 'Playfair Display', 'Playpen Sans Arabic', serif; font-size: 30px; font-weight: 700; color: var(--pa); margin-bottom: 26px; display: flex; align-items: center; gap: 16px; cursor: pointer; user-select: none; line-height: 1.2; }
   h2::after { content: ''; order: 1; flex: 1; height: 2px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--pa) 38%, transparent) 0 10px, transparent 10px 16px); }
-  h2 .more { order: 2; font: 500 12px 'DM Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  h2 .more { order: 2; font: 500 12px 'DM Sans', 'Playpen Sans Arabic', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
   h2 .more:empty { display: none; }
   h2 .more::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
   h2 .more.open::after { transform: rotate(-135deg) translateY(-1px); }
@@ -61,7 +61,7 @@
   .polaroid:nth-child(even)::before { background: color-mix(in srgb, var(--card) 88%, transparent); transform: rotate(3deg); }
   .polaroid .frame { aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; background: var(--card); overflow: hidden; }
   .polaroid .frame img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(.14) saturate(.92); }
-  .polaroid .date { margin-top: 6px; text-align: center; font-family: 'Caveat', cursive; font-weight: 600; font-size: 20px; line-height: 1.2; color: var(--text); word-break: break-word; }
+  .polaroid .date { margin-top: 6px; text-align: center; font-family: 'Caveat', 'Playpen Sans Arabic', cursive; font-weight: 600; font-size: 20px; line-height: 1.2; color: var(--text); word-break: break-word; }
   .photoph { font-size: 13px !important; color: var(--muted2); letter-spacing: .5px; }
 
   .del { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; border: none; background: color-mix(in srgb, var(--text) 62%, var(--card)); color: var(--onacc); font-size: 13px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: .8; z-index: 3; transition: opacity .15s, transform .1s; }
@@ -92,26 +92,26 @@
   .note.us { background: var(--usbg); } .note.us::before { background: var(--ustx); }
   .note.open { background-image: repeating-linear-gradient(transparent 0 27px, color-mix(in srgb, var(--text) 13%, transparent) 27px 28px); background-position: 0 6px; }
   .note .who { display: flex; align-items: center; justify-content: space-between; }
-  .note .ntitle { font: 700 18px/1.25 'Playfair Display', serif; color: var(--text); }
+  .note .ntitle { font: 700 18px/1.25 'Playfair Display', 'Playpen Sans Arabic', serif; color: var(--text); }
   .note .chev { width: 7px; height: 7px; flex-shrink: 0; margin-left: 10px; border-right: 2px solid var(--rantx); border-bottom: 2px solid var(--rantx); transform: rotate(45deg); margin-top: -3px; opacity: .8; transition: transform .2s; }
   .note.marcelin .chev { border-color: var(--martx); } .note.us .chev { border-color: var(--ustx); }
   .note.open .chev { transform: rotate(-135deg); margin-top: 3px; }
-  .note .nauthor { font: 700 11px 'DM Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--rantx); margin: 8px 0 2px; }
+  .note .nauthor { font: 700 11px 'DM Sans', 'Playpen Sans Arabic', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--rantx); margin: 8px 0 2px; }
   .note.marcelin .nauthor { color: var(--martx); } .note.us .nauthor { color: var(--ustx); }
-  .note p { font: 600 21px/28px 'Caveat', cursive; white-space: pre-wrap; word-break: break-word; color: var(--text); }
+  .note p { font: 600 21px/28px 'Caveat', 'Playpen Sans Arabic', cursive; white-space: pre-wrap; word-break: break-word; color: var(--text); }
 
   .mix { display: block; }
 
   /* songs: ticket stubs */
   #songs { counter-reset: s; }
   .song { counter-increment: s; display: flex; align-items: center; flex-wrap: wrap; background: var(--paper); margin-bottom: 16px; box-shadow: 0 2px 3px var(--sh), 0 6px 12px -8px var(--sh); position: relative; animation: fadeUp 0.4s ease; overflow: hidden; }
-  .song .disc { align-self: stretch; width: 58px; flex-shrink: 0; display: grid; place-items: center; background: var(--pa); color: var(--onacc); border-right: 2px dashed color-mix(in srgb, var(--onacc) 60%, transparent); font: 700 22px 'Playfair Display', serif; }
+  .song .disc { align-self: stretch; width: 58px; flex-shrink: 0; display: grid; place-items: center; background: var(--pa); color: var(--onacc); border-right: 2px dashed color-mix(in srgb, var(--onacc) 60%, transparent); font: 700 22px 'Playfair Display', 'Playpen Sans Arabic', serif; }
   .song .disc::before { content: counter(s); }
   .song .disc:has(.bars)::before { display: none; }
   .song .disc .dot { display: none; }
   .song .disc .bars { width: 14px; height: 14px; display: block; background: linear-gradient(90deg, var(--onacc) 0 3px, transparent 3px 5px, var(--onacc) 5px 9px, transparent 9px 11px, var(--onacc) 11px 14px); }
-  .song .disc + div { flex: 1; min-width: 0; padding: 12px 16px; }
-  .song .title { font: 700 18px 'Playfair Display', serif; line-height: 1.3; }
+  .song .disc + div { flex: 1; min-width: 0; padding: 12px 44px 12px 16px; }
+  .song .title { font: 700 18px 'Playfair Display', 'Playpen Sans Arabic', serif; line-height: 1.3; }
   .song .artist { font-size: 13px; color: var(--muted); }
   .song.playable { cursor: pointer; }
   .song .playicon { display: flex; align-items: center; margin-left: auto; margin-right: 38px; font-size: 22px; line-height: 1; color: var(--pa); }
@@ -137,19 +137,19 @@
   .watch .check:hover { transform: scale(1.08); }
   .watch.watched .check, .watch.loved .check { background: var(--t); border-color: var(--t); }
   .watch .check svg { display: block; }
-  .watch .name { font: 700 17px/1.25 'Playfair Display', serif; color: var(--t); }
-  .watch .tag { font: 600 19px/1.1 'Caveat', cursive; color: color-mix(in srgb, var(--t) 78%, transparent); }
+  .watch .name { font: 700 17px/1.25 'Playfair Display', 'Playpen Sans Arabic', serif; color: var(--t); }
+  .watch .tag { font: 600 19px/1.1 'Caveat', 'Playpen Sans Arabic', cursive; color: color-mix(in srgb, var(--t) 78%, transparent); }
   .watch .del { top: 14px; background: color-mix(in srgb, var(--t) 28%, transparent); color: var(--t); }
 
-  footer { margin-top: 64px; text-align: center; font: 700 24px 'Caveat', cursive; color: var(--pa); padding: 0 30px; line-height: 1.3; }
-  #logout { background: none; border: none; color: var(--muted2); font-family: 'DM Sans', sans-serif; font-size: 12.5px; cursor: pointer; margin-top: 12px; text-decoration: underline; }
+  footer { margin-top: 64px; text-align: center; font: 700 24px 'Caveat', 'Playpen Sans Arabic', cursive; color: var(--pa); padding: 0 30px; line-height: 1.3; }
+  #logout { background: none; border: none; color: var(--muted2); font-family: 'DM Sans', 'Playpen Sans Arabic', sans-serif; font-size: 12.5px; cursor: pointer; margin-top: 12px; text-decoration: underline; }
 
   /* login */
   #login { position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; background: var(--bg); padding: 24px; }
   #login.show { display: flex; }
   .loginbox { position: relative; background: var(--paper); padding: 30px 24px 26px; max-width: 340px; width: 100%; text-align: center; box-shadow: 0 2px 3px var(--sh), 0 14px 26px -10px var(--sh); transform: rotate(-.8deg); }
   .loginbox::before { content: ""; position: absolute; top: -11px; left: 50%; width: 84px; height: 22px; margin-left: -42px; background: color-mix(in srgb, var(--pm) 62%, transparent); transform: rotate(-3deg); }
-  .loginbox h2 { display: block; font-family: 'Caveat', cursive; font-weight: 700; font-size: 44px; color: var(--pa); margin-bottom: 4px; cursor: default; }
+  .loginbox h2 { display: block; font-family: 'Caveat', 'Playpen Sans Arabic', cursive; font-weight: 700; font-size: 44px; color: var(--pa); margin-bottom: 4px; cursor: default; }
   .loginbox h2::after { display: none; }
   .loginbox p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
   .loginbox input { width: 100%; font-family: inherit; font-size: 15px; padding: 10px 12px; border-radius: 3px; border: 1px solid var(--line); background: var(--bg); color: var(--text); outline: none; margin-bottom: 10px; text-align: center; }
@@ -245,7 +245,7 @@
     <div class="addcard">
       <div class="row">
         <label class="filebtn">choose a photo<input type="file" id="photoFile" accept="image/*"></label>
-        <input type="text" id="photoDate" placeholder="the date or a little caption…">
+        <input type="text" id="photoDate" dir="auto" placeholder="the date or a little caption…">
       </div>
     </div>
   </section>
@@ -262,10 +262,10 @@
         </select>
       </div>
       <div class="row" style="margin-top:8px;">
-        <input type="text" id="noteTitle" placeholder="a title for it">
+        <input type="text" id="noteTitle" dir="auto" placeholder="a title for it">
       </div>
       <div class="row" style="margin-top:8px;">
-        <textarea id="noteText" placeholder="write it from the heart…"></textarea>
+        <textarea id="noteText" dir="auto" placeholder="write it from the heart…"></textarea>
       </div>
       <div class="row" style="margin-top:8px;">
         <button class="btn" id="noteAdd">add the note</button>
@@ -279,8 +279,8 @@
     <div id="songs"></div>
     <div class="addcard">
       <div class="row">
-        <input type="text" id="songTitle" placeholder="song title">
-        <input type="text" id="songArtist" placeholder="artist">
+        <input type="text" id="songTitle" dir="auto" placeholder="song title">
+        <input type="text" id="songArtist" dir="auto" placeholder="artist">
         <input type="text" id="songLink" placeholder="YouTube or Spotify link (optional)" style="flex-basis:100%">
         <button class="btn" id="songAdd">add</button>
       </div>
@@ -292,7 +292,7 @@
     <div id="series"></div>
     <div class="addcard">
       <div class="row">
-        <input type="text" id="seriesName" placeholder="series name">
+        <input type="text" id="seriesName" dir="auto" placeholder="series name">
         <select id="seriesStatus">
           <option value="list">on the list</option>
           <option value="watched">watched together</option>
@@ -309,7 +309,7 @@
 
 <footer>
   
-  made for Ran &amp; Marcelin, and all the little things we love<br>everything you add here is saved for both of us<br><button id="logout">lock it</button>
+  made for Ran &amp; Marcelin, and all the little things we love<br><button id="logout">lock it</button>
 </footer>
 </div>
 
@@ -377,7 +377,7 @@ function renderPhotos() {
   }
   view('photos').forEach(function (p) {
     html += '<div class="polaroid">' + delBtn('photos', p.id) +
-      '<div class="frame"><img src="' + esc(p.src) + '" alt=""></div><div class="date">' + esc(p.date) + '</div></div>';
+      '<div class="frame"><img src="' + esc(p.src) + '" alt=""></div><div class="date" dir="auto">' + esc(p.date) + '</div></div>';
   });
   $('photos').innerHTML = html;
 }
@@ -389,8 +389,8 @@ function renderNotes() {
     var w = WHO[n.who] ? n.who : 'us', open = !!openNotes[n.id];
     var ttl = n.title || WHO[w];
     return '<div class="note ' + w + (open ? ' open' : '') + '" data-note="' + esc(n.id) + '">' + delBtn('notes', n.id) +
-      '<div class="who"><span class="ntitle">' + esc(ttl) + '</span><span class="chev"></span></div>' +
-      (open ? '<div class="nauthor">' + WHO[w] + '</div><p>' + esc(n.text) + '</p>' : '') + '</div>';
+      '<div class="who"><span class="ntitle" dir="auto">' + esc(ttl) + '</span><span class="chev"></span></div>' +
+      (open ? '<div class="nauthor">' + WHO[w] + '</div><p dir="auto">' + esc(n.text) + '</p>' : '') + '</div>';
   }).join('') : '<div class="empty">no notes yet, write the first one</div>';
 }
 var playing = null, ytPlayer = null, ytErr = {};
@@ -448,8 +448,8 @@ function renderSongs() {
   $('songs').innerHTML = vs.length ? vs.map(function (s) {
     var em = embedFor(s.link), open = em && playing === s.id, bad = open && em.kind === 'yt' && ytErr[s.id];
     return '<div class="song' + (em ? ' playable' : '') + '"' + (em ? ' data-play="' + esc(s.id) + '"' : '') + '>' + delBtn('songs', s.id) +
-      '<div class="disc">' + (open ? '<i class="bars"></i>' : '<i class="dot"></i>') + '</div><div><div class="title">' + esc(s.title) +
-      '</div><div class="artist">' + esc(s.artist) + '</div></div>' + (em ? '<div class="playicon">' + (open ? '&times;' : '<i class="tri"></i>') + '</div>' : '') +
+      '<div class="disc">' + (open ? '<i class="bars"></i>' : '<i class="dot"></i>') + '</div><div><div class="title" dir="auto">' + esc(s.title) +
+      '</div><div class="artist" dir="auto">' + esc(s.artist) + '</div></div>' + (em ? '<div class="playicon">' + (open ? '&times;' : '<i class="tri"></i>') + '</div>' : '') +
       (open && em.kind === 'sp' ? '<div class="player sp"><iframe src="' + esc(em.url) + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>' : '') +
       (open && em.kind === 'yt' && !bad ? '<div class="player yt"><div class="ytbox" id="yt-' + esc(s.id) + '"></div></div>' : '') +
       (bad ? errBox(s) : '') + '</div>';
@@ -467,7 +467,7 @@ function renderSeries() {
   $('series').innerHTML = vr.length ? vr.map(function (s) {
     var st = TAGS[s.status] ? s.status : 'list';
     return '<div class="watch ' + st + '">' + delBtn('series', s.id) + '<div class="check" data-cycle="' + esc(s.id) + '">' + MARK[st] +
-      '</div><div><div class="name">' + esc(s.name) + '</div><div class="tag">' + TAGS[st] + '</div></div></div>';
+      '</div><div><div class="name" dir="auto">' + esc(s.name) + '</div><div class="tag">' + TAGS[st] + '</div></div></div>';
   }).join('') : '<div class="empty">no series yet, add the first one</div>';
 }
 function renderAll() { renderPhotos(); renderNotes(); renderSongs(); renderSeries(); }
