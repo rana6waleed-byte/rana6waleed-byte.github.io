@@ -9,7 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
-@font-face { font-family: 'KatibehNote'; src: url(https://fonts.gstatic.com/s/katibeh/v22/ZGjXol5MQJog4bxDaC0.ttf) format('truetype'); font-weight: 100 900; size-adjust: 84%; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'PlaypenNote'; src: url(https://fonts.gstatic.com/s/playpensansarabic/v8/KtkGAKiSeo38bkPvhIqjU6aCgha2der-Z4VIEhR8sOKet-ZBoLPc.ttf) format('truetype'); font-weight: 400; size-adjust: 70%; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'PlaypenNote'; src: url(https://fonts.gstatic.com/s/playpensansarabic/v8/KtkGAKiSeo38bkPvhIqjU6aCgha2der-Z4VIEhR8sOKet-afp7Pc.ttf) format('truetype'); font-weight: 600; size-adjust: 70%; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'PlaypenNote'; src: url(https://fonts.gstatic.com/s/playpensansarabic/v8/KtkGAKiSeo38bkPvhIqjU6aCgha2der-Z4VIEhR8sOKet-amp7Pc.ttf) format('truetype'); font-weight: 700; size-adjust: 70%; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 56px; transition: background .4s, color .4s; position: relative; }
@@ -93,14 +95,13 @@
   .note.us { background: var(--usbg); } .note.us::before { background: var(--ustx); }
   .note.open { background-image: repeating-linear-gradient(transparent 0 27px, color-mix(in srgb, var(--text) 13%, transparent) 27px 28px); background-position: 0 6px; }
   .note .who { display: flex; align-items: center; justify-content: space-between; }
-  .note .ntitle { font: 700 18px/1.25 'Playfair Display', 'KatibehNote', serif; color: var(--text); }
+  .note .ntitle { font: 700 18px/1.25 'Playfair Display', 'PlaypenNote', serif; color: var(--text); }
   .note .chev { width: 7px; height: 7px; flex-shrink: 0; margin-left: 10px; border-right: 2px solid var(--rantx); border-bottom: 2px solid var(--rantx); transform: rotate(45deg); margin-top: -3px; opacity: .8; transition: transform .2s; }
   .note.marcelin .chev { border-color: var(--martx); } .note.us .chev { border-color: var(--ustx); }
   .note.open .chev { transform: rotate(-135deg); margin-top: 3px; }
   .note .nauthor { font: 700 11px 'DM Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--rantx); margin: 8px 0 2px; }
   .note.marcelin .nauthor { color: var(--martx); } .note.us .nauthor { color: var(--ustx); }
-  .note p, .note .ntitle { font-synthesis: none; }
-  .note p { font: 600 21px/28px 'Caveat', 'KatibehNote', cursive; white-space: pre-wrap; word-break: break-word; color: var(--text); }
+  .note p { font: 600 21px/28px 'Caveat', 'PlaypenNote', cursive; white-space: pre-wrap; word-break: break-word; color: var(--text); }
 
   .mix { display: block; }
 
@@ -112,7 +113,7 @@
   .song .disc:has(.bars)::before { display: none; }
   .song .disc .dot { display: none; }
   .song .disc .bars { width: 14px; height: 14px; display: block; background: linear-gradient(90deg, var(--onacc) 0 3px, transparent 3px 5px, var(--onacc) 5px 9px, transparent 9px 11px, var(--onacc) 11px 14px); }
-  .song .disc + div { flex: 1; min-width: 0; padding: 12px 44px 12px 16px; }
+  .song .disc + div { flex: 1; min-width: 0; padding: 12px 16px; }
   .song .title { font: 700 18px 'Playfair Display', serif; line-height: 1.3; }
   .song .artist { font-size: 13px; color: var(--muted); }
   .song.playable { cursor: pointer; }
@@ -247,7 +248,7 @@
     <div class="addcard">
       <div class="row">
         <label class="filebtn">choose a photo<input type="file" id="photoFile" accept="image/*"></label>
-        <input type="text" id="photoDate" dir="auto" placeholder="the date or a little caption…">
+        <input type="text" id="photoDate" placeholder="the date or a little caption…">
       </div>
     </div>
   </section>
@@ -264,10 +265,10 @@
         </select>
       </div>
       <div class="row" style="margin-top:8px;">
-        <input type="text" id="noteTitle" dir="auto" placeholder="a title for it">
+        <input type="text" id="noteTitle" placeholder="a title for it">
       </div>
       <div class="row" style="margin-top:8px;">
-        <textarea id="noteText" dir="auto" placeholder="write it from the heart…"></textarea>
+        <textarea id="noteText" placeholder="write it from the heart…"></textarea>
       </div>
       <div class="row" style="margin-top:8px;">
         <button class="btn" id="noteAdd">add the note</button>
@@ -281,8 +282,8 @@
     <div id="songs"></div>
     <div class="addcard">
       <div class="row">
-        <input type="text" id="songTitle" dir="auto" placeholder="song title">
-        <input type="text" id="songArtist" dir="auto" placeholder="artist">
+        <input type="text" id="songTitle" placeholder="song title">
+        <input type="text" id="songArtist" placeholder="artist">
         <input type="text" id="songLink" placeholder="YouTube or Spotify link (optional)" style="flex-basis:100%">
         <button class="btn" id="songAdd">add</button>
       </div>
@@ -294,7 +295,7 @@
     <div id="series"></div>
     <div class="addcard">
       <div class="row">
-        <input type="text" id="seriesName" dir="auto" placeholder="series name">
+        <input type="text" id="seriesName" placeholder="series name">
         <select id="seriesStatus">
           <option value="list">on the list</option>
           <option value="watched">watched together</option>
@@ -379,7 +380,7 @@ function renderPhotos() {
   }
   view('photos').forEach(function (p) {
     html += '<div class="polaroid">' + delBtn('photos', p.id) +
-      '<div class="frame"><img src="' + esc(p.src) + '" alt=""></div><div class="date" dir="auto">' + esc(p.date) + '</div></div>';
+      '<div class="frame"><img src="' + esc(p.src) + '" alt=""></div><div class="date">' + esc(p.date) + '</div></div>';
   });
   $('photos').innerHTML = html;
 }
@@ -450,8 +451,8 @@ function renderSongs() {
   $('songs').innerHTML = vs.length ? vs.map(function (s) {
     var em = embedFor(s.link), open = em && playing === s.id, bad = open && em.kind === 'yt' && ytErr[s.id];
     return '<div class="song' + (em ? ' playable' : '') + '"' + (em ? ' data-play="' + esc(s.id) + '"' : '') + '>' + delBtn('songs', s.id) +
-      '<div class="disc">' + (open ? '<i class="bars"></i>' : '<i class="dot"></i>') + '</div><div><div class="title" dir="auto">' + esc(s.title) +
-      '</div><div class="artist" dir="auto">' + esc(s.artist) + '</div></div>' + (em ? '<div class="playicon">' + (open ? '&times;' : '<i class="tri"></i>') + '</div>' : '') +
+      '<div class="disc">' + (open ? '<i class="bars"></i>' : '<i class="dot"></i>') + '</div><div><div class="title">' + esc(s.title) +
+      '</div><div class="artist">' + esc(s.artist) + '</div></div>' + (em ? '<div class="playicon">' + (open ? '&times;' : '<i class="tri"></i>') + '</div>' : '') +
       (open && em.kind === 'sp' ? '<div class="player sp"><iframe src="' + esc(em.url) + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>' : '') +
       (open && em.kind === 'yt' && !bad ? '<div class="player yt"><div class="ytbox" id="yt-' + esc(s.id) + '"></div></div>' : '') +
       (bad ? errBox(s) : '') + '</div>';
@@ -469,7 +470,7 @@ function renderSeries() {
   $('series').innerHTML = vr.length ? vr.map(function (s) {
     var st = TAGS[s.status] ? s.status : 'list';
     return '<div class="watch ' + st + '">' + delBtn('series', s.id) + '<div class="check" data-cycle="' + esc(s.id) + '">' + MARK[st] +
-      '</div><div><div class="name" dir="auto">' + esc(s.name) + '</div><div class="tag">' + TAGS[st] + '</div></div></div>';
+      '</div><div><div class="name">' + esc(s.name) + '</div><div class="tag">' + TAGS[st] + '</div></div></div>';
   }).join('') : '<div class="empty">no series yet, add the first one</div>';
 }
 function renderAll() { renderPhotos(); renderNotes(); renderSongs(); renderSeries(); }
