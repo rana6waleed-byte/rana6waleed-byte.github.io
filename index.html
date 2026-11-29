@@ -60,8 +60,8 @@
   .polaroid:nth-child(odd) { transform: rotate(-2.2deg); }
   .polaroid:nth-child(even) { transform: rotate(1.8deg) translateY(10px); }
   .polaroid:nth-child(3n) { transform: rotate(-.8deg); }
-  .polaroid::before { content: ""; position: absolute; top: -11px; left: 50%; width: 76px; height: 22px; margin-left: -38px; background: color-mix(in srgb, var(--pm) 62%, transparent); transform: rotate(-3deg); z-index: 2; }
-  .polaroid:nth-child(even)::before { background: color-mix(in srgb, var(--card) 88%, transparent); transform: rotate(3deg); }
+  .polaroid::before { content: ""; position: absolute; top: -11px; left: 50%; width: 76px; height: 22px; margin-left: -38px; background: color-mix(in srgb, var(--tape1) 90%, transparent); transform: rotate(-3deg); z-index: 2; box-shadow: 0 1px 2px var(--sh); }
+  .polaroid:nth-child(even)::before { background: color-mix(in srgb, var(--tape2) 90%, transparent); transform: rotate(3deg); }
   .polaroid .frame { aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; background: var(--card); overflow: hidden; }
   .polaroid .frame img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(.14) saturate(.92); }
   .polaroid .date { margin-top: 6px; text-align: center; font-family: 'Caveat', cursive; font-weight: 600; font-size: 20px; line-height: 1.2; color: var(--text); word-break: break-word; }
@@ -150,13 +150,17 @@
   /* login */
   #login { position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; background: var(--bg); padding: 24px; }
   #login.show { display: flex; }
-  .loginbox { position: relative; background: var(--paper); padding: 30px 24px 26px; max-width: 340px; width: 100%; text-align: center; box-shadow: 0 2px 3px var(--sh), 0 14px 26px -10px var(--sh); transform: rotate(-.8deg); }
-  .loginbox::before { content: ""; position: absolute; top: -11px; left: 50%; width: 84px; height: 22px; margin-left: -42px; background: color-mix(in srgb, var(--pm) 62%, transparent); transform: rotate(-3deg); }
-  .loginbox h2 { display: block; font-family: 'Caveat', cursive; font-weight: 700; font-size: 44px; color: var(--pa); margin-bottom: 4px; cursor: default; }
+  .loginbox { position: relative; background: var(--lbox); border: 1px solid color-mix(in srgb, var(--text) 24%, transparent); padding: 30px 24px 26px; max-width: 340px; width: 100%; text-align: center; box-shadow: 0 2px 3px var(--sh), 0 18px 32px -10px color-mix(in srgb, var(--text) 52%, transparent); transform: rotate(-.8deg); }
+  .loginbox::before { content: ""; position: absolute; top: -11px; left: 50%; width: 84px; height: 22px; margin-left: -42px; background: color-mix(in srgb, var(--tape1) 90%, transparent); transform: rotate(-3deg); box-shadow: 0 1px 2px var(--sh); }
+  [data-mode="dark"] .loginbox { box-shadow: 0 2px 3px rgba(0,0,0,.5), 0 18px 32px -10px rgba(0,0,0,.7); }
+  .loginbox h2 { display: block; font-family: 'Caveat', cursive; font-weight: 700; font-size: 50px; line-height: 1.05; color: var(--pa); margin-bottom: 4px; cursor: default; }
   .loginbox h2::after { display: none; }
-  .loginbox p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
-  .loginbox input { width: 100%; font-family: inherit; font-size: 15px; padding: 10px 12px; border-radius: 3px; border: 1px solid var(--line); background: var(--bg); color: var(--text); outline: none; margin-bottom: 10px; text-align: center; }
-  .loginbox input:focus { border-color: var(--pa); }
+  .loginbox p { font-size: 13.5px; color: color-mix(in srgb, var(--text) 86%, var(--lbox)); margin-bottom: 16px; }
+  .loginbox input { width: 100%; font-family: inherit; font-size: 15px; padding: 10px 12px; border-radius: 3px; border: 1.5px solid color-mix(in srgb, var(--text) 42%, var(--lbox)); background: var(--linput); color: var(--text); outline: none; margin-bottom: 12px; text-align: center; }
+  .loginbox input::placeholder { color: color-mix(in srgb, var(--text) 55%, var(--linput)); }
+  .loginbox .btn { font-size: 14px; padding: 12px 20px; box-shadow: 0 2px 0 color-mix(in srgb, var(--pa) 60%, #000); }
+  .loginbox .btn:disabled { opacity: .74; }
+  .loginbox input:focus { border-color: var(--pa); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pa) 26%, transparent); }
   #loginErr { color: var(--rantx); font-size: 13px; min-height: 18px; margin-top: 8px; }
   #app.locked { display: none; }
   #banner { display: none; background: var(--card); color: var(--text); text-align: center; font-size: 13px; padding: 8px 14px; position: relative; z-index: 1; }
@@ -192,26 +196,30 @@
     --rantx: color-mix(in srgb, var(--pa) 86%, var(--text)); --martx: color-mix(in srgb, var(--pb) 86%, var(--text)); --ustx: color-mix(in srgb, var(--pm) 80%, var(--text));
     --ranbg: color-mix(in srgb, var(--pa) 11%, var(--paper)); --marbg: color-mix(in srgb, var(--pb) 17%, var(--paper)); --usbg: color-mix(in srgb, var(--pm) 22%, var(--paper));
   }
-  [data-mode="light"] { --paper: color-mix(in srgb, var(--bg) 72%, #fff); --onacc: #FBF6EE; --film: color-mix(in srgb, var(--text) 86%, var(--bg)); }
-  [data-mode="dark"] { --paper: color-mix(in srgb, var(--card) 86%, var(--text)); --onacc: color-mix(in srgb, var(--bg) 88%, #000); --film: color-mix(in srgb, var(--bg) 78%, #000); --grain: .22; }
+  [data-mode="light"] { --lbox: var(--card); --linput: color-mix(in srgb, var(--bg) 35%, #fff); --paper: color-mix(in srgb, var(--bg) 72%, #fff); --onacc: #FBF6EE; --film: color-mix(in srgb, var(--text) 86%, var(--bg)); }
+  [data-mode="dark"] { --lbox: var(--card); --linput: var(--bg); --paper: color-mix(in srgb, var(--card) 86%, var(--text)); --onacc: color-mix(in srgb, var(--bg) 88%, #000); --film: color-mix(in srgb, var(--bg) 78%, #000); --grain: .22; }
 
   /* Vanilla & Wine (the starting palette) */
-  [data-theme="vanilla"][data-mode="light"] { --bg:#F5EFE6; --card:#E5D5C5; --text:#35252D; --pa:#713F49; --pm:#B58B82; --pb:#85764A; }
-  [data-theme="vanilla"][data-mode="dark"]  { --bg:#241A1F; --card:#35262D; --text:#F1E7DA; --pa:#CB9096; --pm:#B58B82; --pb:#C9A97A; }
-  [data-theme="wine"][data-mode="light"]    { --bg:#EDE2DB; --card:#D9C2BC; --text:#2E1C23; --pa:#5E2A3A; --pm:#A06E78; --pb:#86764F; }
-  [data-theme="wine"][data-mode="dark"]     { --bg:#1F1218; --card:#31202A; --text:#EFE0D6; --pa:#C77D8D; --pm:#A06A75; --pb:#C9A878; }
-  [data-theme="mocha"][data-mode="light"]   { --bg:#F1E8DC; --card:#E0CDB7; --text:#34261E; --pa:#6B4A36; --pm:#B08968; --pb:#6F6580; }
-  [data-theme="mocha"][data-mode="dark"]    { --bg:#211813; --card:#33261F; --text:#F0E3D4; --pa:#D2A07E; --pm:#B08968; --pb:#B4A8C6; }
-  [data-theme="plum"][data-mode="light"]    { --bg:#EDE3E6; --card:#D9C6CE; --text:#2D1D2B; --pa:#5B3350; --pm:#A27C95; --pb:#8E7548; }
-  [data-theme="plum"][data-mode="dark"]     { --bg:#1E1520; --card:#2E2132; --text:#EDE0E6; --pa:#BE8DB0; --pm:#957088; --pb:#CBAA78; }
-  [data-theme="clay"][data-mode="light"]    { --bg:#F3E6DA; --card:#E3C9B5; --text:#3A2620; --pa:#8A4B36; --pm:#C08B6F; --pb:#6B6680; }
-  [data-theme="clay"][data-mode="dark"]     { --bg:#231813; --card:#35261F; --text:#F2E3D6; --pa:#D99B80; --pm:#B67F63; --pb:#A9A4BF; }
-  [data-theme="fig"][data-mode="light"]     { --bg:#EEE6E4; --card:#D8C8C6; --text:#2F2023; --pa:#6A3340; --pm:#A87F85; --pb:#7C7556; }
-  [data-theme="fig"][data-mode="dark"]      { --bg:#1D1416; --card:#2D2023; --text:#EBDEDA; --pa:#C98390; --pm:#9D747B; --pb:#BDB080; }
-  [data-theme="honey"][data-mode="light"]   { --bg:#F6EDDC; --card:#E6D3AE; --text:#3A2A1E; --pa:#7A4A2A; --pm:#B8914F; --pb:#7A5A6A; }
-  [data-theme="honey"][data-mode="dark"]    { --bg:#231A12; --card:#35291C; --text:#F3E7D2; --pa:#DDA56A; --pm:#B8914F; --pb:#C49BAE; }
-  [data-theme="ink"][data-mode="light"]     { --bg:#ECE8E6; --card:#D6CFCD; --text:#251F26; --pa:#3F3340; --pm:#8C7F8A; --pb:#8A6A4E; }
-  [data-theme="ink"][data-mode="dark"]      { --bg:#17141A; --card:#262029; --text:#E9E3E4; --pa:#BDA9C0; --pm:#8C7F8A; --pb:#C7A07C; }
+  [data-theme="vanilla"][data-mode="light"] { --bg:#F5EFE6; --card:#E5D5C5; --text:#35252D; --pa:#713F49; --pm:#B58B82; --pb:#B49A6A; --tape1:#B58B82; --tape2:#B49A6A; }
+  [data-theme="vanilla"][data-mode="dark"] { --bg:#241A1F; --card:#35262D; --text:#F1E7DA; --pa:#CB9096; --pm:#B58B82; --pb:#D4B98C; --tape1:#B58B82; --tape2:#D4B98C; }
+  [data-theme="wine"][data-mode="light"]  { --bg:#EDE2DB; --card:#D9C2BC; --text:#2E1C23; --pa:#5E2A3A; --pm:#A06E78; --pb:#B0966C; --tape1:#A06E78; --tape2:#B0966C; }
+  [data-theme="wine"][data-mode="dark"]  { --bg:#1F1218; --card:#31202A; --text:#EFE0D6; --pa:#C77D8D; --pm:#A06A75; --pb:#D2B88C; --tape1:#A06A75; --tape2:#D2B88C; }
+  [data-theme="mocha"][data-mode="light"] { --bg:#F1E8DC; --card:#E0CDB7; --text:#34261E; --pa:#6B4A36; --pm:#B08968; --pb:#6F6580; --tape1:#B08968; --tape2:#6F6580; }
+  [data-theme="mocha"][data-mode="dark"] { --bg:#211813; --card:#33261F; --text:#F0E3D4; --pa:#D2A07E; --pm:#B08968; --pb:#B4A8C6; --tape1:#B08968; --tape2:#B4A8C6; }
+  [data-theme="plum"][data-mode="light"]  { --bg:#EDE3E6; --card:#D9C6CE; --text:#2D1D2B; --pa:#5B3350; --pm:#A27C95; --pb:#B39A6C; --tape1:#A27C95; --tape2:#B39A6C; }
+  [data-theme="plum"][data-mode="dark"]  { --bg:#1E1520; --card:#2E2132; --text:#EDE0E6; --pa:#BE8DB0; --pm:#957088; --pb:#D4BA8F; --tape1:#957088; --tape2:#D4BA8F; }
+  [data-theme="clay"][data-mode="light"]  { --bg:#F3E6DA; --card:#E3C9B5; --text:#3A2620; --pa:#8A4B36; --pm:#C08B6F; --pb:#6B6680; --tape1:#C08B6F; --tape2:#6B6680; }
+  [data-theme="clay"][data-mode="dark"]  { --bg:#231813; --card:#35261F; --text:#F2E3D6; --pa:#D99B80; --pm:#B67F63; --pb:#A9A4BF; --tape1:#B67F63; --tape2:#A9A4BF; }
+  [data-theme="fig"][data-mode="light"]   { --bg:#EEE6E4; --card:#D8C8C6; --text:#2F2023; --pa:#6A3340; --pm:#A87F85; --pb:#B29A6E; --tape1:#A87F85; --tape2:#B29A6E; }
+  [data-theme="fig"][data-mode="dark"]   { --bg:#1D1416; --card:#2D2023; --text:#EBDEDA; --pa:#C98390; --pm:#9D747B; --pb:#D2BE92; --tape1:#9D747B; --tape2:#D2BE92; }
+  [data-theme="honey"][data-mode="light"] { --bg:#F6EDDC; --card:#E6D3AE; --text:#3A2A1E; --pa:#7A4A2A; --pm:#B79B63; --pb:#7A5A6A; --tape1:#B79B63; --tape2:#7A5A6A; }
+  [data-theme="honey"][data-mode="dark"] { --bg:#231A12; --card:#35291C; --text:#F3E7D2; --pa:#DDA56A; --pm:#C9AC78; --pb:#C49BAE; --tape1:#C9AC78; --tape2:#C49BAE; }
+  [data-theme="ink"][data-mode="light"]   { --bg:#ECE8E6; --card:#D6CFCD; --text:#251F26; --pa:#3F3340; --pm:#8C7F8A; --pb:#B19B74; --tape1:#8C7F8A; --tape2:#B19B74; }
+  [data-theme="ink"][data-mode="dark"]   { --bg:#17141A; --card:#262029; --text:#E9E3E4; --pa:#BDA9C0; --pm:#8C7F8A; --pb:#D3B993; --tape1:#8C7F8A; --tape2:#D3B993; }
+  [data-theme="sage"][data-mode="light"]  { --bg:#F0F0E7; --card:#DDE1D2; --text:#30382F; --pa:#687C68; --pm:#B99A91; --pb:#B7A77A; --tape1:#B99A91; --tape2:#B7A77A; }
+  [data-theme="sage"][data-mode="dark"]  { --bg:#222A24; --card:#303B32; --text:#EAEDE3; --pa:#A0B69B; --pm:#C5A49A; --pb:#D0BC8E; --tape1:#C5A49A; --tape2:#D0BC8E; }
+  [data-theme="midnight"][data-mode="light"] { --bg:#E9E8ED; --card:#D5D2DE; --text:#292735; --pa:#55516F; --pm:#A995AE; --pb:#B7A078; --tape1:#A995AE; --tape2:#B7A078; }
+  [data-theme="midnight"][data-mode="dark"] { --bg:#24232F; --card:#343242; --text:#EEEAF0; --pa:#A49BBF; --pm:#C0A9C4; --pb:#D0B98E; --tape1:#C0A9C4; --tape2:#D0B98E; }
 </style>
 </head>
 <body>
@@ -534,7 +542,7 @@ document.addEventListener('click', safe(async function (e) {
 
 
 /* ---------- color themes (saved on each device) ---------- */
-var THEMES = [['vanilla','#F5EFE6','#713F49','Vanilla & Wine'],['wine','#EDE2DB','#5E2A3A','Wine'],['mocha','#F1E8DC','#6B4A36','Mocha'],['plum','#EDE3E6','#5B3350','Plum'],['clay','#F3E6DA','#8A4B36','Clay'],['fig','#EEE6E4','#6A3340','Fig'],['honey','#F6EDDC','#7A4A2A','Honey'],['ink','#ECE8E6','#3F3340','Ink']];
+var THEMES = [['vanilla','#F5EFE6','#713F49','Vanilla & Wine'],['wine','#EDE2DB','#5E2A3A','Wine'],['mocha','#F1E8DC','#6B4A36','Mocha'],['plum','#EDE3E6','#5B3350','Plum'],['clay','#F3E6DA','#8A4B36','Clay'],['fig','#EEE6E4','#6A3340','Fig'],['honey','#F6EDDC','#7A4A2A','Honey'],['ink','#ECE8E6','#3F3340','Ink'],['sage','#F0F0E7','#687C68','Sage Garden'],['midnight','#E9E8ED','#55516F','Midnight Blue']];
 var curTheme = 'vanilla', curMode = 'light';
 function setTheme(t) {
   curTheme = t;
