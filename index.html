@@ -220,6 +220,129 @@
   [data-theme="sage"][data-mode="dark"]  { --bg:#222A24; --card:#303B32; --text:#EAEDE3; --pa:#A0B69B; --pm:#C5A49A; --pb:#D0BC8E; --tape1:#C5A49A; --tape2:#D0BC8E; }
   [data-theme="midnight"][data-mode="light"] { --bg:#E9E8ED; --card:#D5D2DE; --text:#292735; --pa:#55516F; --pm:#A995AE; --pb:#B7A078; --tape1:#A995AE; --tape2:#B7A078; }
   [data-theme="midnight"][data-mode="dark"] { --bg:#24232F; --card:#343242; --text:#EEEAF0; --pa:#A49BBF; --pm:#C0A9C4; --pb:#D0B98E; --tape1:#C0A9C4; --tape2:#D0B98E; }
+
+  /* our days: shared */
+  #days .dhead { display: flex; align-items: center; gap: 6px; margin-bottom: 14px; }
+  #days .dmonth { font: 700 34px/1.1 'Caveat', cursive; color: var(--pa); min-width: 190px; }
+  #days .dnav { background: none; border: none; width: 34px; height: 34px; cursor: pointer; display: grid; place-items: center; color: var(--pa); }
+  #days .dnav i { display: block; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; }
+  #days .dnav.prev i { transform: rotate(135deg); margin-left: 4px; }
+  #days .dnav.next i { transform: rotate(-45deg); margin-right: 4px; }
+  #days .dnav:hover { opacity: .7; }
+  #days .wd { font: 700 11px 'DM Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--pa); text-align: center; }
+  #days button.dc { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+  #days .dlabel { font: 700 11px 'DM Sans', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--pa); margin-bottom: 4px; }
+  #days .dtitle { font: 700 30px/1.15 'Caveat', cursive; color: var(--pa); }
+  #days .dnote { background-image: repeating-linear-gradient(transparent 0 29px, color-mix(in srgb, var(--text) 22%, transparent) 29px 30px); background-origin: content-box; padding: 2px 0 4px 14px; border-left: 3px solid var(--pm); }
+  #days .dnote p { font: 600 22px/30px 'Caveat', cursive; color: var(--text); white-space: pre-wrap; word-break: break-word; }
+  #days .dticket { background: transparent; border: 1px dashed var(--pb); padding: 12px 16px; display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
+  #days .dticket.playable { cursor: pointer; }
+  #days .dticket .ddisc { width: 40px; height: 40px; border-radius: 50%; flex: none; background: radial-gradient(circle, var(--paper) 0 7px, var(--pa) 8px); }
+  #days .dticket .dtx { flex: 1; min-width: 0; }
+  #days .dticket b { font: 700 17px 'Playfair Display', serif; display: block; line-height: 1.3; }
+  #days .dticket small { font-size: 13px; color: var(--text); opacity: .75; }
+  #days .dticket .dplay { margin-left: auto; font: 700 11px 'DM Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--pa); border: 1px solid var(--pa); padding: 4px 10px; }
+  #days .dticket .dplayer { flex-basis: 100%; }
+  #days .dticket .dplayer iframe { width: 100%; border: 0; display: block; }
+  #days .dticket .dplayer.sp iframe { height: 152px; }
+  #days .dticket .dplayer.yt iframe { aspect-ratio: 16/9; background: #000; }
+  #days .dphotos { display: flex; flex-wrap: wrap; gap: 26px 20px; padding-top: 12px; align-items: flex-start; }
+  #days .dpol { width: var(--pw, 180px); background: var(--paper); padding: 8px 8px 10px; box-shadow: 0 2px 3px var(--sh), 0 10px 18px -8px var(--sh); position: relative; }
+  #days .dpol:nth-child(odd) { transform: rotate(-2deg); } #days .dpol:nth-child(even) { transform: rotate(1.8deg); } #days .dpol:nth-child(3n) { transform: rotate(-.7deg); }
+  #days .dpol::before { content: ""; position: absolute; top: -11px; left: 50%; width: 70px; height: 22px; margin-left: -35px; background: color-mix(in srgb, var(--tape1) 90%, transparent); transform: rotate(-3deg); box-shadow: 0 1px 2px var(--sh); z-index: 2; }
+  #days .dpol:nth-child(even)::before { background: color-mix(in srgb, var(--tape2) 90%, transparent); transform: rotate(3deg); }
+  #days .dpol .frame { aspect-ratio: 4 / 5; background: var(--card); overflow: hidden; }
+  #days .dpol .frame img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(.14) saturate(.92); }
+  #days .dpol .cap { margin-top: 6px; text-align: center; font: 600 19px/1.2 'Caveat', cursive; color: var(--text); }
+  #days .dbox { position: relative; }
+  #days button.dclose { position: absolute; top: 12px; right: 44px; background: none; border: 1px solid var(--muted2); color: var(--muted); font: 700 11px 'DM Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; padding: 3px 9px; cursor: pointer; z-index: 3; }
+  #days .dbox .del { top: 12px; right: 12px; }
+  .addcard input[type="date"] { font-family: inherit; font-size: 14px; color: var(--text); background: var(--paper); border: 1px solid var(--line); border-radius: 3px; padding: 8px 11px; outline: none; flex: 0 1 190px; min-width: 150px; }
+  .addcard input[type="date"]:focus { border-color: var(--pa); }
+  #dayPhotoInfo { font-size: 13px; color: var(--muted); }
+  @media (max-width: 699px) { #days .dmonth { font-size: 28px; min-width: 0; flex: 1; text-align: center; } #days .dtitle { font-size: 26px; } #days .dnote p { font-size: 22px; } #days .dpol { --pw: 130px; } }
+  @media (max-width: 699px) { .addcard input[type="date"] { flex: 1 1 100%; } }
+  #days .dtoggle { margin: 26px auto 0; max-width: 680px; text-align: center; }
+  #days .dtoggle .btn { padding: 8px 18px; font-size: 12.5px; }
+  #dayForm[hidden] { display: none; }
+  #dayForm { margin-top: 14px; }
+  /* version C: compact grid + taped page, two equal panels */
+  #days .cwrap { display: grid; grid-template-columns: 420px 1fr; grid-template-areas: "head ." "grid page" "hint ."; grid-template-rows: auto 442px auto; column-gap: 40px; align-items: stretch; }
+  #days .cwrap > .dhead { grid-area: head; }
+  #days .cwrap > .cgrid { grid-area: grid; }
+  #days .cwrap > .panel { grid-area: page; }
+  #days .cwrap > .chint { grid-area: hint; }
+  #days .cgrid, #days .panel { background: var(--paper); box-shadow: 0 2px 3px var(--sh), 0 12px 20px -10px var(--sh); position: relative; }
+  #days .cgrid { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: 22px repeat(6, 56px); row-gap: 8px; align-content: start; padding: 18px 16px; height: 442px; }
+  #days .cday { height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; font: 500 17px 'Playfair Display', serif; color: var(--text); margin: 0 auto; width: 44px; border-radius: 50%; cursor: pointer; }
+  #days button.cday:hover { background: color-mix(in srgb, var(--pa) 8%, transparent); }
+  #days button.cmem { position: relative; width: 44px; height: 44px; margin: 0 auto; border: 2px solid var(--pa); border-radius: 50%; background: color-mix(in srgb, var(--pa) 12%, transparent); font: 700 17px 'Playfair Display', serif; color: var(--pa); display: flex; align-items: center; justify-content: center; }
+  #days button.cmem i { position: absolute; bottom: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--pb); }
+  #days button.cmem:hover { background: color-mix(in srgb, var(--pa) 22%, transparent); }
+  #days button.cday.today, #days button.cmem.today { background: var(--pb); color: var(--text); font-weight: 700; }
+  #days button.cday.today { border: 2px solid var(--pb); }
+  #days button.cmem.today { border-color: var(--pa); }
+  #days button.cmem.today i { background: var(--pa); }
+  #days button.cday.sel { outline: 1.5px solid var(--pa); outline-offset: -1px; }
+  #days button.cmem.sel { background: var(--pa); color: var(--onacc); }
+  #days button.cmem.today.sel { background: var(--pb); color: var(--text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pa) 45%, transparent); }
+  #days button.cmem.sel i { display: none; }
+  #days .chint { margin-top: 12px; font: italic 500 15px 'Playfair Display', serif; color: var(--text); opacity: .8; }
+  #days .panel { padding: 24px 26px 22px; min-height: 0; }
+  #days .panel .pin { max-height: 394px; overflow-y: auto; }
+  #days .panel.mem::before { content: ""; position: absolute; top: -11px; left: 50%; width: 90px; height: 22px; margin-left: -45px; background: color-mix(in srgb, var(--tape2) 90%, transparent); transform: rotate(-2deg); box-shadow: 0 1px 2px var(--sh); }
+  #days .panel .cdate { font: 700 40px/1 'Caveat', cursive; color: var(--pa); margin-bottom: 2px; }
+  #days .panel .dtitle { font-size: 24px; color: var(--text); margin-bottom: 12px; }
+  #days .panel .dphotos { gap: 18px; padding: 14px 4px 4px; flex-wrap: nowrap; }
+  #days .panel .dpol { --pw: 100%; flex: 1 1 0; min-width: 0; max-width: 104px; padding: 5px 5px 7px; }
+  #days .panel .dpol .cap { font-size: 16px; }
+  #days .panel .dticket { padding: 10px 14px; }
+  #days .panel .cmsg { margin-top: 10px; font: italic 500 17px 'Playfair Display', serif; color: var(--text); }
+  #days .panel .cadd { font: inherit; font-style: normal; font-weight: 700; color: var(--pa); background: none; border: none; border-bottom: 1px solid var(--pa); padding: 0; cursor: pointer; }
+  @media (max-width: 699px) { #days .cgrid { padding: 12px 6px; } #days .cday, #days button.cmem { width: 38px; height: 38px; font-size: 15px; } #days .cday { height: 38px; } #days .panel { padding: 22px 16px; } }
+
+  @media (max-width: 899px) { #days .cwrap { grid-template-columns: 1fr; grid-template-areas: "head" "grid" "hint" "page"; row-gap: 0; } #days .cwrap > .panel { margin-top: 26px; } #days .panel .pin { max-height: none; } #days .cwrap { grid-template-rows: auto; } }
+  /* v3: scrapbook pieces built from the site's own paper, tape, ruled-note and ticket styles */
+  #days .cwrap { --cpaper: color-mix(in srgb, var(--bg) 40%, #FFFAF0); --cedge: color-mix(in srgb, var(--pa) 30%, transparent); --cshadow: 0 2px 3px var(--sh), 0 12px 20px -10px var(--sh); grid-template-rows: auto 420px auto; column-gap: 44px; }
+  [data-mode="dark"] #days .cwrap { --cpaper: color-mix(in srgb, var(--card) 78%, var(--text) 14%); --cedge: color-mix(in srgb, var(--pm) 45%, transparent); }
+  #days .cgrid, #days .panel { background: var(--cpaper); border: 1px solid var(--cedge); box-shadow: var(--cshadow); }
+  #days .cgrid { transform: rotate(-.5deg); grid-template-rows: 20px repeat(6, 44px); row-gap: 4px; padding: 18px 14px 14px; height: 420px; align-content: space-between; }
+  #days .cgrid::before { content: ""; position: absolute; top: -11px; left: 50%; width: 84px; height: 22px; margin-left: -42px; background: color-mix(in srgb, var(--tape1) 90%, transparent); transform: rotate(2.5deg); box-shadow: 0 1px 2px var(--sh); }
+  #days .cday, #days button.cmem { width: 40px; height: 40px; font-size: 16px; }
+  #days .cout { height: 40px; width: 40px; margin: 0 auto; display: flex; align-items: center; justify-content: center; font: 500 16px 'Playfair Display', serif; color: var(--text); opacity: .3; user-select: none; pointer-events: none; }
+  #days .panel { transform: rotate(.4deg); display: flex; flex-direction: column; padding: 22px 24px 20px 50px; background-color: color-mix(in srgb, var(--pa) 6%, var(--cpaper)); background-image: repeating-linear-gradient(transparent 0 29px, color-mix(in srgb, var(--text) 11%, transparent) 29px 30px); background-position: 0 14px; }
+  #days .panel::after { content: ""; position: absolute; left: 32px; top: 0; bottom: 0; width: 1px; background: var(--pa); opacity: .4; }
+  #days .panel.mem::before { background: color-mix(in srgb, var(--tape2) 90%, transparent); transform: rotate(-2.5deg); }
+  #days .panel:not(.mem)::before { content: ""; position: absolute; top: -11px; left: 50%; width: 90px; height: 22px; margin-left: -45px; background: color-mix(in srgb, var(--tape2) 90%, transparent); transform: rotate(-2.5deg); box-shadow: 0 1px 2px var(--sh); }
+  #days .panel .pin { max-height: 100%; min-height: 0; overflow-y: auto; scrollbar-width: thin; width: 100%; display: flex; flex-direction: column; flex: 1; padding-top: 2px; }
+  #days .panel .cdate { font-size: 42px; }
+  #days .panel .dtitle { margin-bottom: 6px; font-size: 26px; }
+  #days .dnote { background: none; border-left: 0; padding: 0; }
+  #days .dnote p { line-height: 30px; }
+  #days .panel .dphotos { flex: 1; align-items: center; justify-content: space-evenly; gap: 14px; padding: 16px 4px 6px; }
+  #days .panel .dpol { max-width: 96px; }
+  #days .panel .dpol .cap { font-size: 17px; }
+  #days .dticket { background: var(--cpaper); border: 0; padding: 0; gap: 0; margin-top: 12px; position: relative; overflow: hidden; box-shadow: 0 2px 3px var(--sh), 0 6px 12px -8px var(--sh); align-items: stretch; }
+  #days .dticket .ddisc { width: 46px; height: auto; min-height: 46px; border-radius: 0; flex: none; background: var(--pa); border-right: 2px dashed color-mix(in srgb, var(--onacc) 60%, transparent); display: grid; place-items: center; }
+  #days .dticket .ddisc::before { content: ""; width: 14px; height: 14px; display: block; background: linear-gradient(90deg, var(--onacc) 0 3px, transparent 3px 5px, var(--onacc) 5px 9px, transparent 9px 11px, var(--onacc) 11px 14px); }
+  #days .dticket .dtx { padding: 9px 14px; align-self: center; }
+  #days .dticket b { font-size: 17px; }
+  #days .dticket .dplay { margin: auto 12px auto auto; align-self: center; }
+  #days .dticket .dplayer { flex-basis: 100%; padding: 0 12px 12px; }
+  #days .panel .cmsg { margin-top: 6px; font: 600 24px/30px 'Caveat', cursive; font-style: normal; }
+  #days .panel .cadd { font: 700 22px/1 'Caveat', cursive; }
+  #days .eslots { flex: 1; display: flex; gap: 16px; align-items: center; justify-content: space-evenly; padding: 14px 4px 6px; }
+  #days .eph { flex: 1 1 0; max-width: 100px; aspect-ratio: 4 / 5; border: 2px dashed color-mix(in srgb, var(--pa) 42%, transparent); background: color-mix(in srgb, var(--pa) 5%, transparent); }
+  #days .eph:nth-child(1) { transform: rotate(-2deg); } #days .eph:nth-child(2) { transform: rotate(1.5deg); } #days .eph:nth-child(3) { transform: rotate(-.8deg); }
+  #days .etick { display: flex; align-items: stretch; margin-top: 10px; height: 46px; border: 1px dashed color-mix(in srgb, var(--pa) 45%, transparent); opacity: .85; }
+  #days .etick b { width: 46px; border-right: 2px dashed color-mix(in srgb, var(--pa) 40%, transparent); background: color-mix(in srgb, var(--pa) 10%, transparent); }
+  #days .etick span { align-self: center; padding-left: 14px; font: italic 500 14px 'Playfair Display', serif; color: var(--muted); }
+  #days .chint { margin-top: 14px; }
+  #days button.cday.today, #days button.cmem.today { background: color-mix(in srgb, var(--pa) 17%, var(--cpaper)); color: var(--pa); font-weight: 700; border: 0; box-shadow: 0 0 0 2px var(--cpaper), 0 0 0 3px var(--pa); }
+  #days button.cmem.today i { background: var(--pb); }
+  #days button.cday.today.sel, #days button.cmem.today.sel { outline: 0; background: color-mix(in srgb, var(--pa) 28%, var(--cpaper)); box-shadow: 0 0 0 2px var(--cpaper), 0 0 0 3px var(--pa); color: var(--pa); }
+  @media (max-width: 899px) { #days .cwrap { grid-template-rows: auto; } #days .panel { min-height: 300px; margin-top: 30px; } #days .cgrid { height: auto; } #days .cwrap > .panel { height: auto; } }
+  @media (max-width: 699px) { #days .cgrid { padding: 16px 6px 10px; grid-template-rows: 20px repeat(6, 40px); } #days .cday, #days button.cmem, #days .cout { width: 36px; height: 36px; font-size: 15px; } #days .panel { padding: 20px 14px 18px 40px; } #days .panel::after { left: 24px; } #days .panel .cdate { font-size: 38px; } }
 </style>
 </head>
 <body>
@@ -316,6 +439,30 @@
 
   </div>
 
+  <section id="days">
+    <h2 style="cursor:default">Our Days</h2>
+    <div id="daysBox"></div>
+    <div class="dtoggle"><button class="btn" id="dayToggle" type="button" aria-expanded="false">add a day</button></div>
+    <div class="addcard" id="dayForm" hidden>
+      <div class="row">
+        <input type="date" id="dayDate">
+        <input type="text" id="dayTitle" placeholder="a title for the day">
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <textarea id="dayNoteEn" placeholder="what happened that day…"></textarea>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <input type="text" id="daySongTitle" placeholder="song of the day (title and artist)">
+        <input type="text" id="daySongLink" placeholder="YouTube or Spotify link (optional)" style="flex-basis:100%">
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <label class="filebtn">choose photos<input type="file" id="dayPhotos" accept="image/*" multiple></label>
+        <span id="dayPhotoInfo"></span>
+        <button class="btn" id="dayAdd" style="margin-left:auto">add the day</button>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <footer>
@@ -341,8 +488,8 @@ const SHARED_EMAIL = "ran.marcelin@example.com";
 
 const DEMO = firebaseConfig.apiKey.indexOf('PASTE') === 0 || SHARED_EMAIL.indexOf('PASTE') === 0;
 const $ = id => document.getElementById(id);
-const KINDS = ['photos', 'notes', 'songs', 'series'];
-let data = { photos: [], notes: [], songs: [], series: [] };
+const KINDS = ['photos', 'notes', 'songs', 'series', 'days'];
+let data = { photos: [], notes: [], songs: [], series: [], days: [] };
 let db = null, fb = null;
 
 function esc(s) {
@@ -481,7 +628,152 @@ function renderSeries() {
       '</div><div><div class="name">' + esc(s.name) + '</div><div class="tag">' + TAGS[st] + '</div></div></div>';
   }).join('') : '<div class="empty">no series yet, add the first one</div>';
 }
-function renderAll() { renderPhotos(); renderNotes(); renderSongs(); renderSeries(); }
+function renderAll() { renderDays(); renderPhotos(); renderNotes(); renderSongs(); renderSeries(); }
+
+
+/* ---------- our days (calendar of memories) ---------- */
+var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var WEEKDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var DOWS = ['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
+var calMonth = (function () { var n = new Date(); return { y: n.getFullYear(), m: n.getMonth() }; })();
+var calAuto = true;
+function todayKey() { var n = new Date(); return dkey(n.getFullYear(), n.getMonth(), n.getDate()); }
+var shownToday = null;
+var selDay = null, dayPlaying = false, dayPics = [];
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function dkey(y, m, d) { return y + '-' + pad2(m + 1) + '-' + pad2(d); }
+function dayMap() { var mp = {}; data.days.forEach(function (x) { if (x.date && !mp[x.date]) mp[x.date] = x; }); return mp; }
+function prettyDate(k) {
+  var p = k.split('-'), dt = new Date(+p[0], +p[1] - 1, +p[2]);
+  return { wd: WEEKDAYS[dt.getDay()], d: +p[2], mon: MONTHS[+p[1] - 1], y: p[0], full: (+p[2]) + ' ' + MONTHS[+p[1] - 1] };
+}
+function monthGrid() {
+  var y = calMonth.y, m = calMonth.m, lead = (new Date(y, m, 1).getDay() + 1) % 7, n = new Date(y, m + 1, 0).getDate(), out = [];
+  for (var i = 0; i < lead; i++) out.push(0);
+  for (var d = 1; d <= n; d++) out.push(d);
+  return out;
+}
+function dayHead() {
+  return '<div class="dhead"><button class="dnav prev dc" data-mnav="-1" aria-label="previous month"><i></i></button><div class="dmonth">' + MONTHS[calMonth.m] + ' ' + calMonth.y +
+    '</div><button class="dnav next dc" data-mnav="1" aria-label="next month"><i></i></button></div>';
+}
+function dayNoteHTML(d) {
+  if (!d.noteEn) return '';
+  return '<div class="dnote">' + (d.noteEn ? '<p class="en" dir="auto">' + esc(d.noteEn) + '</p>' : '') + '</div>';
+}
+function daySongHTML(d) {
+  if (!d.songLink && !d.songTitle) return '';
+  var em = embedFor(d.songLink), open = em && dayPlaying;
+  return '<div class="dticket' + (em ? ' playable' : '') + '"' + (em ? ' data-dplay="1"' : '') + '><div class="ddisc"></div><div class="dtx"><b>' + esc(d.songTitle || 'Song of the day') + '</b><small>song of the day</small></div>' +
+    (em ? '<span class="dplay">' + (open ? 'close' : 'play') + '</span>' : '') +
+    (open && em.kind === 'sp' ? '<div class="dplayer sp"><iframe src="' + esc(em.url) + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    (open && em.kind === 'yt' ? '<div class="dplayer yt"><iframe src="https://www.youtube.com/embed/' + esc(em.id) + '?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') + '</div>';
+}
+function dayPhotosHTML(d) {
+  var ps = d.photos || []; if (!ps.length) return '';
+  var cap = prettyDate(d.date).full;
+  return '<div class="dphotos">' + ps.map(function (s) { return '<div class="dpol"><div class="frame"><img src="' + esc(s) + '" alt=""></div><div class="cap">' + esc(cap) + '</div></div>'; }).join('') + '</div>';
+}
+function shrinkPhoto(file, max, cap) {
+  return new Promise(function (res, rej) {
+    var r = new FileReader();
+    r.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var w = img.width, h = img.height;
+        if (w > max || h > max) { if (w >= h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+        var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+        var q = 0.72, s = c.toDataURL('image/jpeg', q);
+        while (s.length > cap && q > 0.3) { q -= 0.1; s = c.toDataURL('image/jpeg', q); }
+        res(s);
+      };
+      img.onerror = rej; img.src = r.result;
+    };
+    r.onerror = rej; r.readAsDataURL(file);
+  });
+}
+function updDayBtn() { $('dayAdd').disabled = !($('dayDate').value && $('dayTitle').value.trim()); }
+function updPhotoInfo() { $('dayPhotoInfo').textContent = dayPics.length ? dayPics.length + (dayPics.length === 1 ? ' photo ready' : ' photos ready') + ' (up to 3)' : 'up to 3 photos'; }
+$('dayPhotos').addEventListener('change', safe(async function (ev) {
+  var files = Array.prototype.slice.call(ev.target.files || []);
+  for (var i = 0; i < files.length && dayPics.length < 3; i++) dayPics.push(await shrinkPhoto(files[i], 640, 270000));
+  ev.target.value = ''; updPhotoInfo();
+}));
+['dayDate', 'dayTitle'].forEach(function (id) { $(id).addEventListener('input', updDayBtn); $(id).addEventListener('change', updDayBtn); });
+(function () { var n = new Date(); $('dayDate').value = dkey(n.getFullYear(), n.getMonth(), n.getDate()); })();
+updDayBtn(); updPhotoInfo();
+$('dayAdd').addEventListener('click', safe(async function () {
+  var date = $('dayDate').value, title = $('dayTitle').value.trim(); if (!date || !title) return;
+  if (dayMap()[date]) { alert('This day already has a memory. Open it and remove it first, or pick another date.'); return; }
+  var lk = $('daySongLink').value.trim();
+  if (lk && !embedFor(lk)) { alert('That link is not a YouTube or Spotify link. Paste the link from the Share button, or leave it empty.'); return; }
+  var total = dayPics.reduce(function (a, s) { return a + s.length; }, 0);
+  if (total > 900000) { alert('These photos are too big together. Choose fewer or smaller ones.'); return; }
+  await addItem('days', { date: date, title: title, noteEn: $('dayNoteEn').value.trim(), songTitle: $('daySongTitle').value.trim(), songLink: lk, photos: dayPics.slice() });
+  var p = date.split('-'); calMonth = { y: +p[0], m: +p[1] - 1 }; calAuto = false; selDay = date; dayPlaying = false;
+  ['dayTitle', 'dayNoteEn', 'daySongTitle', 'daySongLink'].forEach(function (id) { $(id).value = ''; });
+  dayPics = []; updPhotoInfo(); updDayBtn(); renderDays(); $('dayForm').hidden = true; $('dayToggle').textContent = 'add a day'; $('dayToggle').setAttribute('aria-expanded', 'false');
+}));
+document.addEventListener('click', function (e) {
+  var t = e.target; if (!t.closest) return;
+  var nv = t.closest('[data-mnav]');
+  if (nv) { var mm = calMonth.m + (+nv.getAttribute('data-mnav')), yy = calMonth.y; if (mm < 0) { mm = 11; yy--; } if (mm > 11) { mm = 0; yy++; } calMonth = { y: yy, m: mm }; calAuto = false; selDay = null; dayPlaying = false; renderDays(); return; }
+  var dd = t.closest('[data-day]');
+  if (dd) { var k = dd.getAttribute('data-day'); selDay = selDay === k ? null : k; dayPlaying = false; renderDays(); return; }
+  if (t.closest('[data-dclose]')) { selDay = null; dayPlaying = false; renderDays(); return; }
+  var dp = t.closest('[data-dplay]');
+  if (dp && !t.closest('.dplayer')) { dayPlaying = !dayPlaying; renderDays(); }
+});
+
+/* keep the highlight on the real current date: refresh at midnight and when the page comes back */
+function dayRollover() {
+  var tk = todayKey();
+  if (shownToday !== null && shownToday !== tk) {
+    if (calAuto) { var n = new Date(); calMonth = { y: n.getFullYear(), m: n.getMonth() }; }
+    selDay = null; dayPlaying = false; renderDays();
+  }
+}
+function scheduleMidnight() {
+  var n = new Date(), next = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 2);
+  setTimeout(function () { dayRollover(); scheduleMidnight(); }, Math.min(next - n, 2147000000));
+}
+scheduleMidnight();
+document.addEventListener('visibilitychange', function () { if (!document.hidden) dayRollover(); });
+window.addEventListener('focus', dayRollover);
+setInterval(dayRollover, 60000);
+document.addEventListener('click', function (e) {
+  var t = e.target; if (!t.closest) return;
+  var ad = t.closest('[data-dadd]'); if (ad) { $('dayDate').value = ad.getAttribute('data-dadd'); updDayBtn(); var f = $('dayForm'); f.hidden = false; $('dayToggle').textContent = 'close'; $('dayToggle').setAttribute('aria-expanded', 'true'); $('dayTitle').focus(); f.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+});
+$('dayToggle').addEventListener('click', function () {
+  var f = $('dayForm'), open = f.hidden; f.hidden = !open;
+  this.textContent = open ? 'close' : 'add a day'; this.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+
+function renderDays() {
+  var mp = dayMap(), tk = todayKey(); shownToday = tk;
+  var pk = selDay || tk;
+  var mg = monthGrid(), off = 0; while (off < mg.length && !mg[off]) off++;
+  var dim = new Date(calMonth.y, calMonth.m + 1, 0).getDate(), pdim = new Date(calMonth.y, calMonth.m, 0).getDate();
+  var cells = '';
+  for (var i = 0; i < 42; i++) {
+    var d = i - off + 1;
+    if (d < 1) { cells += '<div class="cout" aria-hidden="true">' + (pdim + d) + '</div>'; continue; }
+    if (d > dim) { cells += '<div class="cout" aria-hidden="true">' + (d - dim) + '</div>'; continue; }
+    var k = dkey(calMonth.y, calMonth.m, d), isT = k === tk, cur = isT ? ' aria-current="date"' : '', sel = pk === k;
+    if (!mp[k]) cells += '<button class="dc cday' + (isT ? ' today' : '') + (sel ? ' sel' : '') + '" data-day="' + k + '"' + cur + '>' + d + '</button>';
+    else cells += '<button class="dc cmem' + (isT ? ' today' : '') + (sel ? ' sel' : '') + '" data-day="' + k + '"' + cur + ' aria-label="open the memory of ' + d + ' ' + MONTHS[calMonth.m] + '">' + d + '<i></i></button>';
+  }
+  var x = mp[pk], pd = prettyDate(pk), right, lab = pd.wd + (pk === tk ? ', today' : '');
+  if (x) {
+    right = '<div class="panel mem dbox">' + delBtn('days', x.id) + '<div class="pin"><div class="dlabel">' + lab + '</div><div class="cdate">' + pd.full + '</div><div class="dtitle" dir="auto">' + esc(x.title || '') + '</div>' +
+      dayNoteHTML(x) + dayPhotosHTML(x) + daySongHTML(x) + '</div></div>';
+  } else {
+    right = '<div class="panel"><div class="dlabel">' + lab + '</div><div class="cdate">' + pd.full + '</div><div class="cmsg">A page waiting for us. <button class="cadd" type="button" data-dadd="' + pk + '">Add a memory for ' + (pk === tk ? 'today' : 'this day') + '</button></div>' +
+      '<div class="eslots" aria-hidden="true"><div class="eph"></div><div class="eph"></div><div class="eph"></div></div><div class="etick" aria-hidden="true"><b></b><span>a song for this day</span></div></div>';
+  }
+  $('daysBox').innerHTML = '<div class="cwrap">' + dayHead() + '<div class="cgrid">' + DOWS.map(function (w) { return '<div class="wd">' + w + '</div>'; }).join('') + cells + '</div><div class="chint">Circled days have a memory.</div>' + right + '</div>';
+}
 
 /* ---------- add forms ---------- */
 $('noteAdd').addEventListener('click', safe(async function () {
