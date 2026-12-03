@@ -246,8 +246,10 @@
   #days .dticket .dplayer iframe { width: 100%; border: 0; display: block; }
   #days .dticket .dplayer.sp iframe { height: 152px; }
   #days .dticket .dplayer.yt iframe { aspect-ratio: 16/9; background: #000; }
+  #days .dticket .dplayer.yt .ytbox { width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #000; }
+  #days .dticket .dplayer.yt .ytbox iframe { width: 100%; height: 100%; }
   #days .dphotos { display: flex; flex-wrap: wrap; gap: 26px 20px; padding-top: 12px; align-items: flex-start; }
-  #days .dpol { width: var(--pw, 180px); background: var(--paper); padding: 8px 8px 10px; box-shadow: 0 2px 3px var(--sh), 0 10px 18px -8px var(--sh); position: relative; }
+  #days .dpol { flex: 0 0 auto; width: var(--pw, 180px); background: var(--paper); padding: 8px 8px 10px; box-shadow: 0 2px 3px var(--sh), 0 10px 18px -8px var(--sh); position: relative; }
   #days .dpol:nth-child(odd) { transform: rotate(-2deg); } #days .dpol:nth-child(even) { transform: rotate(1.8deg); } #days .dpol:nth-child(3n) { transform: rotate(-.7deg); }
   #days .dpol::before { content: ""; position: absolute; top: -11px; left: 50%; width: 70px; height: 22px; margin-left: -35px; background: color-mix(in srgb, var(--tape1) 90%, transparent); transform: rotate(-3deg); box-shadow: 0 1px 2px var(--sh); z-index: 2; }
   #days .dpol:nth-child(even)::before { background: color-mix(in srgb, var(--tape2) 90%, transparent); transform: rotate(3deg); }
@@ -293,7 +295,9 @@
   #days .panel.mem::before { content: ""; position: absolute; top: -11px; left: 50%; width: 90px; height: 22px; margin-left: -45px; background: color-mix(in srgb, var(--tape2) 90%, transparent); transform: rotate(-2deg); box-shadow: 0 1px 2px var(--sh); }
   #days .panel .cdate { font: 700 40px/1 'Caveat', cursive; color: var(--pa); margin-bottom: 2px; }
   #days .panel .dtitle { font-size: 24px; color: var(--text); margin-bottom: 12px; }
-  #days .panel .dphotos { gap: 18px; padding: 14px 4px 4px; flex-wrap: nowrap; }
+  #days .panel .dphotos { gap: 16px 14px; padding: 14px 4px 4px; flex-wrap: wrap; }
+  #days .panel .dphotos.many .dpol { flex: 0 1 22%; max-width: 23%; }
+  #days .panel .dphotos.many .cap { font-size: 16px; }
   #days .panel .dpol { --pw: 100%; flex: 1 1 0; min-width: 0; max-width: 104px; padding: 5px 5px 7px; }
   #days .panel .dpol .cap { font-size: 16px; }
   #days .panel .dticket { padding: 10px 14px; }
@@ -303,6 +307,11 @@
 
   @media (max-width: 899px) { #days .cwrap { grid-template-columns: 1fr; grid-template-areas: "head" "grid" "hint" "page"; row-gap: 0; } #days .cwrap > .panel { margin-top: 26px; } #days .panel .pin { max-height: none; } #days .cwrap { grid-template-rows: auto; } }
   /* v3: scrapbook pieces built from the site's own paper, tape, ruled-note and ticket styles */
+  #days .cwrap.tall { grid-template-rows: auto 620px auto; }
+  #days .cwrap.tall > .cgrid { align-self: start; }
+  @media (max-width: 899px) { #days .cwrap.tall { grid-template-rows: auto; } #days .cwrap.tall .panel .pin { max-height: none; } }
+  @media (max-width: 699px) { #days .panel .dphotos.many .dpol { flex: 0 1 30%; max-width: 31%; } }
+  #days .cwrap.tall .panel .pin { max-height: 574px; }
   #days .cwrap { --cpaper: color-mix(in srgb, var(--bg) 40%, #FFFAF0); --cedge: color-mix(in srgb, var(--pa) 30%, transparent); --cshadow: 0 2px 3px var(--sh), 0 12px 20px -10px var(--sh); grid-template-rows: auto 420px auto; column-gap: 44px; }
   [data-mode="dark"] #days .cwrap { --cpaper: color-mix(in srgb, var(--card) 78%, var(--text) 14%); --cedge: color-mix(in srgb, var(--pm) 45%, transparent); }
   #days .cgrid, #days .panel { background: var(--cpaper); border: 1px solid var(--cedge); box-shadow: var(--cshadow); }
@@ -343,6 +352,97 @@
   #days button.cday.today.sel, #days button.cmem.today.sel { outline: 0; background: color-mix(in srgb, var(--pa) 28%, var(--cpaper)); box-shadow: 0 0 0 2px var(--cpaper), 0 0 0 3px var(--pa); color: var(--pa); }
   @media (max-width: 899px) { #days .cwrap { grid-template-rows: auto; } #days .panel { min-height: 300px; margin-top: 30px; } #days .cgrid { height: auto; } #days .cwrap > .panel { height: auto; } }
   @media (max-width: 699px) { #days .cgrid { padding: 16px 6px 10px; grid-template-rows: 20px repeat(6, 40px); } #days .cday, #days button.cmem, #days .cout { width: 36px; height: 36px; font-size: 15px; } #days .panel { padding: 20px 14px 18px 40px; } #days .panel::after { left: 24px; } #days .panel .cdate { font-size: 38px; } }
+
+  /* ---------- single day page ---------- */
+  #dayView { position: fixed; inset: 0; z-index: 60; background: var(--bg); overflow-y: auto; display: none; padding: 0 0 90px;
+    --cedge: color-mix(in srgb, var(--pa) 30%, transparent); --cshadow: 0 2px 3px var(--sh), 0 12px 20px -10px var(--sh); }
+  body.dayopen #dayView { display: block; }
+  body.dayopen { overflow: hidden; }
+  #dayView .dvwrap { max-width: 880px; margin: 0 auto; padding: 26px 26px 0; }
+  #dayView .dvback { background: none; border: none; color: var(--pa); font: 700 14px 'DM Sans', sans-serif; letter-spacing: .06em; cursor: pointer; padding: 6px 0; }
+  #dayView .dvback:hover { text-decoration: underline; }
+  #dayView .dvsheet { position: relative; margin-top: 18px; background: var(--paper); border: 1px solid var(--cedge); box-shadow: var(--cshadow); padding: 34px 34px 30px; }
+  #dayView .dvsheet::before { content: ""; position: absolute; top: -12px; left: 50%; width: 110px; height: 24px; margin-left: -55px; background: color-mix(in srgb, var(--tape2) 90%, transparent); transform: rotate(-2deg); box-shadow: 0 1px 2px var(--sh); }
+  #dayView .dvwd { font: 700 12px 'DM Sans', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--pm); }
+  #dayView .dvdate { font: 700 62px/1 'Caveat', cursive; color: var(--pa); margin: 6px 0 2px; }
+  #dayView .dvtitle { font: 700 27px/1.25 'Playfair Display', serif; color: var(--text); margin-bottom: 16px; }
+  #dayView .dvnote { font: 600 23px/34px 'Caveat', cursive; color: var(--text); white-space: pre-wrap; word-break: break-word; padding-left: 14px; border-left: 3px solid var(--pm); }
+  #dayView .dvgallery { display: flex; flex-wrap: wrap; gap: 30px 24px; padding: 26px 0 4px; }
+  #dayView .dvgallery .dpol { flex: 0 0 auto; width: 200px; background: var(--paper); padding: 9px 9px 11px; box-shadow: 0 2px 3px var(--sh), 0 10px 18px -8px var(--sh); position: relative; }
+  #dayView .dvgallery .dpol:nth-child(odd) { transform: rotate(-1.8deg); }
+  #dayView .dvgallery .dpol:nth-child(even) { transform: rotate(1.6deg); }
+  #dayView .dvgallery .dpol:nth-child(3n) { transform: rotate(-.6deg); }
+  #dayView .dvgallery .dpol::before { content: ""; position: absolute; top: -11px; left: 50%; width: 74px; height: 22px; margin-left: -37px; background: color-mix(in srgb, var(--tape1) 90%, transparent); transform: rotate(-3deg); box-shadow: 0 1px 2px var(--sh); z-index: 2; }
+  #dayView .dvgallery .dpol:nth-child(even)::before { background: color-mix(in srgb, var(--tape2) 90%, transparent); transform: rotate(3deg); }
+  #dayView .dvgallery .frame { aspect-ratio: 4/5; overflow: hidden; background: var(--card); }
+  #dayView .dvgallery .frame img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(.12) saturate(.94); }
+  #dayView .dvgallery .cap { margin-top: 6px; text-align: center; font: 600 19px/1.2 'Caveat', cursive; color: var(--text); }
+  #dayView .dvsong { margin-top: 26px; }
+  #dayView .dvsong .dvticket { border: 1px dashed var(--pb); padding: 12px 16px; display: flex; align-items: center; gap: 14px; }
+  #dayView .dvsong .dvticket .ddisc { width: 42px; height: 42px; border-radius: 50%; flex: none; background: radial-gradient(circle, var(--paper) 0 7px, var(--pa) 8px); }
+  #dayView .dvsong b { font: 700 18px 'Playfair Display', serif; display: block; }
+  #dayView .dvsong small { font-size: 13px; opacity: .75; }
+  #dayView .dvplayer { margin-top: 14px; }
+  #dayView .dvplayer.yt { aspect-ratio: 16/9; background: #000; }
+  #dayView .dvplayer.yt iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #dayView .dvplayer.sp iframe { width: 100%; height: 152px; border: 0; display: block; }
+  #dayView .dvempty { font: italic 500 21px 'Playfair Display', serif; color: var(--text); padding: 10px 0 4px; }
+  #dayView .dvactions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  #dayView .dvbtn { font: 700 12px 'DM Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--pa); border: none; padding: 11px 18px; cursor: pointer; }
+  #dayView .dvbtn.ghost { background: none; color: var(--pa); border: 1px solid var(--pa); }
+  #dayView .dvedit { display: none; margin-top: 24px; background: color-mix(in srgb, var(--card) 55%, transparent); border: 1px solid var(--line); padding: 20px; }
+  #dayView .dvedit.on { display: block; }
+  #dayView .dvedit label { display: block; font: 700 11px 'DM Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; }
+  #dayView .dvedit input[type="text"], #dayView .dvedit textarea { width: 100%; font-family: inherit; font-size: 15px; padding: 10px 12px; background: var(--paper); color: var(--text); border: 1px solid var(--line); border-radius: 3px; outline: none; }
+  #dayView .dvedit textarea { min-height: 110px; resize: vertical; }
+  #dayView .dvedit .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  #dayView .dvedit .filebtn { display: inline-block; background: transparent; font: 700 12px 'DM Sans', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--pa); border: 1px solid var(--pa); padding: 10px 16px; cursor: pointer; }
+  #dayView .dvedit .filebtn input { display: none; }
+  #dayView .dvpics { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  #dayView .dvpics .thumb { position: relative; width: 78px; }
+  #dayView .dvpics .thumb img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+  #dayView .dvpics .thumb button { position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; border-radius: 50%; border: none; background: var(--pa); color: #fff; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
+  #dayView .dvinfo { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  #dayView .dvrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+  #dayView .dvrow .dvsT { flex: 1 1 160px; }
+  #dayView .dvrow .dvsL { flex: 2 1 240px; }
+  #dayView .dvrow input[type="text"] { font-family: inherit; font-size: 15px; padding: 10px 12px; background: var(--paper); color: var(--text); border: 1px solid var(--line); border-radius: 3px; outline: none; }
+  #dayView .dvrow .dvrm { width: 30px; height: 30px; border: 1px solid var(--pa); background: transparent; color: var(--pa); font: 700 16px 'DM Sans', sans-serif; cursor: pointer; border-radius: 50%; }
+  #dayView h2.dvsec { cursor: default; user-select: auto; font-size: 26px; margin: 30px 0 16px; }
+  #dayView .dvnotes { display: grid; gap: 16px; margin-bottom: 20px; }
+  #dayView .note.dvnote { padding-right: 46px; background: color-mix(in srgb, var(--pa) 20%, var(--paper)); border: 1px solid color-mix(in srgb, var(--rantx) 30%, transparent); }
+  #dayView .note.dvnote.marcelin { background: color-mix(in srgb, var(--pb) 26%, var(--paper)); border-color: color-mix(in srgb, var(--martx) 30%, transparent); }
+  #dayView .note.dvnote.us { background: color-mix(in srgb, var(--pm) 30%, var(--paper)); border-color: color-mix(in srgb, var(--ustx) 30%, transparent); }
+  #dayView .note.dvnote.open { background-image: repeating-linear-gradient(transparent 0 27px, color-mix(in srgb, var(--text) 13%, transparent) 27px 28px); background-position: 0 6px; }
+  #dayView .note.dvnote .who { justify-content: flex-start; }
+  #dayView .note.dvnote .dvrm { position: absolute; top: 8px; right: 10px; width: 24px; height: 24px; border-radius: 50%; border: none; background: transparent; color: var(--text); opacity: .55; font-size: 17px; line-height: 1; cursor: pointer; }
+  #dayView .note.dvnote .dvrm:hover { opacity: 1; }
+  #dayView .dvaddnote { background: color-mix(in srgb, var(--card) 25%, var(--paper)); border: 1px dashed color-mix(in srgb, var(--pa) 45%, transparent); padding: 14px 16px; }
+  #dayView .dvaddnote .row { margin-bottom: 10px; }
+  #dayView .dvaddnote select { width: 100%; font-family: inherit; font-size: 14px; padding: 9px 10px; border-radius: 3px; border: 1px solid color-mix(in srgb, var(--text) 22%, transparent); background: var(--paper); color: var(--text); }
+  #dayView .dvaddnote textarea { width: 100%; min-height: 84px; font-family: inherit; font-size: 15px; line-height: 1.6; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--text) 22%, transparent); background: var(--paper); color: var(--text); border-radius: 3px; resize: vertical; }
+  #dayView .dvaddnote .dvbtn { margin-top: 10px; }
+
+  #dayView .dvsongs { counter-reset: s; }
+  #dayView .song { background: color-mix(in srgb, var(--card) 30%, var(--paper)); margin-bottom: 14px; }
+  #days .panel .song { margin-bottom: 0; background: color-mix(in srgb, var(--card) 22%, var(--paper)); }
+  #days .panel .song .disc::before { display: none; }
+  #days .panel .song .disc .tri { width: 0; height: 0; border-left: 11px solid var(--onacc); border-top: 7px solid transparent; border-bottom: 7px solid transparent; display: block; }
+  #days .panel .song .playicon { margin-right: 16px; }
+  #days .panel .song .player.yt .ytbox { aspect-ratio: auto; height: 172px; }
+  #days .cwrap.listening { grid-template-rows: auto auto auto; }
+  #days .cwrap.listening > .cgrid { align-self: start; }
+  #days .cwrap.listening .panel { height: auto; }
+  #days .cwrap.listening .panel .pin { max-height: none; overflow-y: visible; }
+  @media (max-width: 899px) { #days .cwrap.listening { grid-template-rows: auto; } #days .cwrap.listening .panel .pin { max-height: none; } }
+  @media (max-width: 699px) {
+    #dayView .dvwrap { padding: 58px 14px 0; }
+    #dayView .dvsheet { padding: 26px 18px 22px; }
+    #dayView .dvdate { font-size: 46px; }
+    #dayView .dvgallery { gap: 22px 14px; }
+    #dayView .dvgallery .dpol { width: calc(50% - 8px); }
+  }
+
 </style>
 </head>
 <body>
@@ -594,6 +694,20 @@ function mountYT(songId, vid) {
     });
   }).catch(function () { ytErr[songId] = 'net'; renderSongs(); });
 }
+function mountDayYT(vid) {
+  var host = document.getElementById('yt-day'); if (!host) return;
+  loadYT().then(function () {
+    host.innerHTML = '<div id="ytp-day"></div>';
+    ytPlayer = new YT.Player('ytp-day', {
+      videoId: vid, width: '100%', height: '100%',
+      playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin },
+      events: {
+        onReady: function (e) { try { e.target.playVideo(); } catch (x) {} },
+        onError: function (e) { ytErr.day = e.data; renderDays(); }
+      }
+    });
+  }).catch(function () { ytErr.day = 'net'; renderDays(); });
+}
 function errBox(s) {
   var c = ytErr[s.id]; if (!c) return '';
   var t = c === 'net' ? 'The player could not load. Check the internet and tap the song again.' : (ERR_TEXT[c] || 'This video could not be played here.');
@@ -658,19 +772,29 @@ function dayHead() {
     '</div><button class="dnav next dc" data-mnav="1" aria-label="next month"><i></i></button></div>';
 }
 function dayNoteHTML(d) {
-  if (!d.noteEn) return '';
-  return '<div class="dnote">' + (d.noteEn ? '<p class="en" dir="auto">' + esc(d.noteEn) + '</p>' : '') + '</div>';
+  var txt = d.noteEn || '';
+  if (!txt && d.notes && d.notes.length) {
+    var first = d.notes.filter(function (n) { return n && String(n.text || '').trim(); })[0];
+    if (first) txt = (WHO[first.who] ? WHO[first.who] + ': ' : '') + first.text;
+  }
+  if (!txt) return '';
+  return '<div class="dnote"><p class="en" dir="auto">' + esc(txt) + '</p></div>';
 }
 function daySongHTML(d) {
   if (!d.songLink && !d.songTitle) return '';
   var em = embedFor(d.songLink), open = em && dayPlaying;
-  return '<div class="dticket' + (em ? ' playable' : '') + '"' + (em ? ' data-dplay="1"' : '') + '><div class="ddisc"></div><div class="dtx"><b>' + esc(d.songTitle || 'Song of the day') + '</b><small>song of the day</small></div>' +
-    (em ? '<span class="dplay">' + (open ? 'close' : 'play') + '</span>' : '') +
-    (open && em.kind === 'sp' ? '<div class="dplayer sp"><iframe src="' + esc(em.url) + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
-    (open && em.kind === 'yt' ? '<div class="dplayer yt"><iframe src="https://www.youtube.com/embed/' + esc(em.id) + '?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') + '</div>';
+  var bad = open && em.kind === 'yt' && ytErr.day;
+  return '<div class="song' + (em ? ' playable' : '') + '"' + (em ? ' data-dplay="1"' : '') + '>' +
+    '<div class="disc">' + (open ? '<i class="bars"></i>' : '<i class="tri"></i>') + '</div>' +
+    '<div><div class="title">' + esc(d.songTitle || 'Song of the day') + '</div><div class="artist">song of the day</div></div>' +
+    (em ? '<div class="playicon">' + (open ? '&times;' : '') + '</div>' : '') +
+    (open && em.kind === 'yt' && !bad ? '<div class="player yt"><div class="ytbox" id="yt-day"></div></div>' : '') +
+    (open && em.kind === 'sp' ? '<div class="player sp"><iframe src="' + esc(em.url) + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    (bad ? '<div class="errmsg">' + esc(ytErr.day === 'net' ? 'The player could not load. Check the internet and tap the song again.' : (ERR_TEXT[ytErr.day] || 'This video could not be played here.')) + '</div>' : '') +
+    '</div>';
 }
 function dayPhotosHTML(d) {
-  var ps = d.photos || []; if (!ps.length) return '';
+  var ps = (d.photos || []).slice(0, 3); if (!ps.length) return '';
   var cap = prettyDate(d.date).full;
   return '<div class="dphotos">' + ps.map(function (s) { return '<div class="dpol"><div class="frame"><img src="' + esc(s) + '" alt=""></div><div class="cap">' + esc(cap) + '</div></div>'; }).join('') + '</div>';
 }
@@ -693,10 +817,10 @@ function shrinkPhoto(file, max, cap) {
   });
 }
 function updDayBtn() { $('dayAdd').disabled = !($('dayDate').value && $('dayTitle').value.trim()); }
-function updPhotoInfo() { $('dayPhotoInfo').textContent = dayPics.length ? dayPics.length + (dayPics.length === 1 ? ' photo ready' : ' photos ready') + ' (up to 3)' : 'up to 3 photos'; }
+function updPhotoInfo() { $('dayPhotoInfo').textContent = dayPics.length ? dayPics.length + (dayPics.length === 1 ? ' photo ready' : ' photos ready') + ' (up to 6)' : 'up to 6 photos'; }
 $('dayPhotos').addEventListener('change', safe(async function (ev) {
   var files = Array.prototype.slice.call(ev.target.files || []);
-  for (var i = 0; i < files.length && dayPics.length < 3; i++) dayPics.push(await shrinkPhoto(files[i], 640, 270000));
+  for (var i = 0; i < files.length && dayPics.length < 6; i++) dayPics.push(await shrinkPhoto(files[i], 680, 140000));
   ev.target.value = ''; updPhotoInfo();
 }));
 ['dayDate', 'dayTitle'].forEach(function (id) { $(id).addEventListener('input', updDayBtn); $(id).addEventListener('change', updDayBtn); });
@@ -719,10 +843,10 @@ document.addEventListener('click', function (e) {
   var nv = t.closest('[data-mnav]');
   if (nv) { var mm = calMonth.m + (+nv.getAttribute('data-mnav')), yy = calMonth.y; if (mm < 0) { mm = 11; yy--; } if (mm > 11) { mm = 0; yy++; } calMonth = { y: yy, m: mm }; calAuto = false; selDay = null; dayPlaying = false; renderDays(); return; }
   var dd = t.closest('[data-day]');
-  if (dd) { var k = dd.getAttribute('data-day'); selDay = selDay === k ? null : k; dayPlaying = false; renderDays(); return; }
+  if (dd) { var k = dd.getAttribute('data-day'); if (dvRec(k)) { dvOpen(k); return; } selDay = selDay === k ? null : k; dayPlaying = false; delete ytErr.day; renderDays(); return; }
   if (t.closest('[data-dclose]')) { selDay = null; dayPlaying = false; renderDays(); return; }
   var dp = t.closest('[data-dplay]');
-  if (dp && !t.closest('.dplayer')) { dayPlaying = !dayPlaying; renderDays(); }
+  if (dp && !t.closest('.dplayer')) { dayPlaying = !dayPlaying; delete ytErr.day; renderDays(); }
 });
 
 /* keep the highlight on the real current date: refresh at midnight and when the page comes back */
@@ -751,6 +875,7 @@ $('dayToggle').addEventListener('click', function () {
 });
 
 function renderDays() {
+  if (ytPlayer && document.getElementById('ytp-day')) { try { ytPlayer.destroy(); } catch (x) {} ytPlayer = null; }
   var mp = dayMap(), tk = todayKey(); shownToday = tk;
   var pk = selDay || tk;
   var mg = monthGrid(), off = 0; while (off < mg.length && !mg[off]) off++;
@@ -772,7 +897,8 @@ function renderDays() {
     right = '<div class="panel"><div class="dlabel">' + lab + '</div><div class="cdate">' + pd.full + '</div><div class="cmsg">A page waiting for us. <button class="cadd" type="button" data-dadd="' + pk + '">Add a memory for ' + (pk === tk ? 'today' : 'this day') + '</button></div>' +
       '<div class="eslots" aria-hidden="true"><div class="eph"></div><div class="eph"></div><div class="eph"></div></div><div class="etick" aria-hidden="true"><b></b><span>a song for this day</span></div></div>';
   }
-  $('daysBox').innerHTML = '<div class="cwrap">' + dayHead() + '<div class="cgrid">' + DOWS.map(function (w) { return '<div class="wd">' + w + '</div>'; }).join('') + cells + '</div><div class="chint">Circled days have a memory.</div>' + right + '</div>';
+  $('daysBox').innerHTML = '<div class="cwrap' + (dayPlaying ? ' listening' : '') + '">' + dayHead() + '<div class="cgrid">' + DOWS.map(function (w) { return '<div class="wd">' + w + '</div>'; }).join('') + cells + '</div>' + right + '</div>';
+  if (dayPlaying && x) { var dem = embedFor(x.songLink); if (dem && dem.kind === 'yt' && !ytErr.day) mountDayYT(dem.id); }
 }
 
 /* ---------- add forms ---------- */
@@ -918,8 +1044,222 @@ if (DEMO) {
   });
   $('logout').addEventListener('click', function () { AU.signOut(auth); });
 }
+
+/* ---------- the day page ---------- */
+var dvKey = null, dvPics = [], dvSongs = [], dvPlaying = -1, dvOpenNotes = {};
+function dvRec(k) { for (var i = 0; i < data.days.length; i++) { if (data.days[i].date === k) return data.days[i]; } return null; }
+function dvSongList(rec) {
+  if (!rec) return [];
+  if (rec.songs && rec.songs.length) return rec.songs.filter(function (s) { return s && (s.link || s.title); });
+  if (rec.songLink || rec.songTitle) return [{ title: rec.songTitle || '', link: rec.songLink || '' }];
+  return [];
+}
+function dvPlayer(song) {
+  var em = embedFor(song && song.link); if (!em) return '';
+  if (em.kind === 'yt') return '<div class="player yt"><div class="ytbox"><iframe src="https://www.youtube.com/embed/' + esc(em.id) + '?rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>';
+  return '<div class="player sp"><iframe src="' + esc(em.url) + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+}
+function dvSongsHTML(rec) {
+  var list = dvSongList(rec); if (!list.length) return '';
+  return '<div class="dvsongs">' + list.map(function (s, i) {
+    var em = embedFor(s.link), open = em && dvPlaying === i;
+    return '<div class="song' + (em ? ' playable' : '') + '"' + (em ? ' data-dvplay="' + i + '"' : '') + '>' +
+      '<div class="disc">' + (open ? '<i class="bars"></i>' : '<i class="dot"></i>') + '</div>' +
+      '<div><div class="title">' + esc(s.title || 'Song of the day') + '</div><div class="artist">a song for this day</div></div>' +
+      (em ? '<div class="playicon">' + (open ? '&times;' : '<i class="tri"></i>') + '</div>' : '') +
+      (open ? dvPlayer(s) : '') +
+      '</div>';
+  }).join('') + '</div>';
+}
+function dvSongRows() {
+  return dvSongs.map(function (s, i) {
+    return '<div class="dvrow">' +
+      '<input type="text" class="dvsT" placeholder="song name" value="' + esc(s.title || '') + '">' +
+      '<input type="text" class="dvsL" placeholder="YouTube or Spotify link" value="' + esc(s.link || '') + '">' +
+      '<button type="button" class="dvrm" data-dvsrm="' + i + '" title="remove">&times;</button></div>';
+  }).join('');
+}
+function dvRenderSongs() { var box = $('dvSongList'); if (box) box.innerHTML = dvSongRows(); }
+function dvEditHTML(rec) {
+  rec = rec || {};
+  return '' +
+    '<label for="dvTitle">the title</label>' +
+    '<input type="text" id="dvTitle" placeholder="a title for the day" value="' + esc(rec.title || '') + '">' +
+    '<label>our photos</label>' +
+    '<div class="row"><label class="filebtn">choose photos<input type="file" id="dvPhotos" accept="image/*" multiple></label></div>' +
+    '<div class="dvpics" id="dvPicList"></div>' +
+    '<div class="dvinfo" id="dvInfo"></div>' +
+    '<label>the songs</label>' +
+    '<div id="dvSongList"></div>' +
+    '<div class="row" style="margin-top:10px"><button type="button" class="dvbtn ghost" data-dvaddsong>add another song</button></div>' +
+    '<div class="dvactions"><button class="dvbtn" type="button" data-dvsave>save</button><button class="dvbtn ghost" type="button" data-dvcancel>cancel</button></div>';
+}
+function dvRenderPics() {
+  var box = $('dvPicList'); if (!box) return;
+  box.innerHTML = dvPics.map(function (s, i) {
+    return '<div class="thumb"><img src="' + esc(s) + '" alt=""><button type="button" data-dvrm="' + i + '" title="remove">&times;</button></div>';
+  }).join('');
+  var info = $('dvInfo');
+  if (info) info.textContent = dvPics.length ? dvPics.length + (dvPics.length === 1 ? ' photo' : ' photos') + ' (up to 8)' : 'up to 8 photos';
+}
+function dvNotes(rec) {
+  if (!rec) return [];
+  if (rec.notes && rec.notes.length) return rec.notes.filter(function (n) { return n && String(n.text || '').trim(); });
+  if (rec.noteEn) return [{ who: 'us', text: rec.noteEn }];
+  return [];
+}
+function dvNotesHTML(rec) {
+  var list = dvNotes(rec);
+  var cards = list.map(function (n, i) {
+    var w = WHO[n.who] ? n.who : 'us';
+    var open = !!dvOpenNotes[dvKey + ':' + i];
+    var ttl = String(n.text || '').trim();
+    if (ttl.length > 34) ttl = ttl.slice(0, 34) + '…';
+    return '<div class="note ' + w + (open ? ' open' : '') + ' dvnote" data-dvnote="' + i + '">' +
+      '<button type="button" class="dvrm" data-dvnoterm="' + i + '" title="remove">&times;</button>' +
+      '<div class="who"><span class="ntitle" dir="auto">' + esc(ttl) + '</span><span class="chev"></span></div>' +
+      (open ? '<div class="nauthor">' + WHO[w] + '</div><p dir="auto">' + esc(n.text) + '</p>' : '') +
+      '</div>';
+  }).join('');
+  return '<h2 class="dvsec">The words</h2>' +
+    (cards ? '<div class="dvnotes">' + cards + '</div>' : '<div class="dvempty">no words here yet.</div>') +
+    '<div class="dvaddnote">' +
+      '<div class="row"><select id="dvNoteWho"><option value="ran">from Ran</option><option value="marcelin">from Marcelin</option><option value="us">a moment we never forget</option></select></div>' +
+      '<textarea id="dvNoteNew" placeholder="write it from the heart..." dir="auto"></textarea>' +
+      '<button class="dvbtn" type="button" data-dvaddnote>add the words</button>' +
+    '</div>';
+}
+async function dvWriteNotes(list) {
+  var rec = dvRec(dvKey);
+  var base = rec ? Object.assign({}, rec) : { date: dvKey, title: '', photos: [], songs: [] };
+  delete base.id;
+  base.notes = list;
+  base.noteEn = list.length && list[0].who === 'us' ? list[0].text : '';
+  if (rec) { await updateItem('days', rec.id, base); } else { await addItem('days', base); }
+  renderDayPage(); renderDays();
+}
+function renderDayPage() {
+  if (!dvKey) return;
+  var rec = dvRec(dvKey), pd = prettyDate(dvKey);
+  var pics = rec && rec.photos ? rec.photos : [];
+  var gal = pics.length ? '<h2 class="dvsec">Our photos</h2><div class="dvgallery">' + pics.map(function (s) {
+    return '<div class="dpol"><div class="frame"><img src="' + esc(s) + '" alt=""></div><div class="cap">' + esc(pd.full) + '</div></div>';
+  }).join('') + '</div>' : '';
+  var note = dvNotesHTML(rec);
+  var songs = rec ? dvSongsHTML(rec) : '';
+  songs = songs ? '<h2 class="dvsec">The songs</h2>' + songs : '';
+  var empty = !rec ? '<div class="dvempty">Nothing here yet. Add the first thing about this day.</div>' : '';
+  $('dayView').innerHTML =
+    '<div class="dvwrap">' +
+      '<button class="dvback" type="button" data-dvclose>&#8249; our days</button>' +
+      '<div class="dvsheet">' +
+        '<div class="dvwd">' + esc(pd.wd) + '</div>' +
+        '<div class="dvdate">' + esc(pd.full) + '</div>' +
+        (rec && rec.title ? '<div class="dvtitle" dir="auto">' + esc(rec.title) + '</div>' : '') +
+        gal + note + songs +
+        '<div class="dvactions">' +
+          '<button class="dvbtn" type="button" data-dvedit>' + (rec ? 'edit this day' : 'add to this day') + '</button>' +
+          (rec ? '<button class="dvbtn ghost" type="button" data-dvdel>delete this day</button>' : '') +
+        '</div>' +
+        '<div class="dvedit' + (rec ? '' : ' on') + '" id="dvEdit">' + dvEditHTML(rec) + '</div>' +
+      '</div>' +
+    '</div>';
+  dvRenderPics(); dvRenderSongs();
+}
+function dvOpen(k) {
+  dvKey = k; var r = dvRec(k);
+  dvPics = r && r.photos ? r.photos.slice() : [];
+  dvSongs = dvSongList(r).map(function (s) { return { title: s.title || '', link: s.link || '' }; });
+  if (!dvSongs.length) dvSongs = [{ title: '', link: '' }];
+  dvPlaying = -1;
+  renderDayPage();
+  document.body.classList.add('dayopen');
+  try { history.pushState({ day: k }, '', '#day=' + k); } catch (e) {}
+  var v = $('dayView'); if (v) v.scrollTop = 0;
+}
+function dvClose() {
+  dvKey = null; document.body.classList.remove('dayopen');
+  try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  renderDays();
+}
+function dvReadSongs() {
+  var out = [], rows = document.querySelectorAll('#dvSongList .dvrow');
+  for (var i = 0; i < rows.length; i++) {
+    var t = rows[i].querySelector('.dvsT').value.trim(), l = rows[i].querySelector('.dvsL').value.trim();
+    if (t || l) out.push({ title: t, link: l });
+  }
+  return out;
+}
+async function dvSave() {
+  var t = $('dvTitle').value.trim();
+  if (!t) { alert('Give the day a title first.'); return; }
+  var songs = dvReadSongs();
+  for (var i = 0; i < songs.length; i++) {
+    if (songs[i].link && !embedFor(songs[i].link)) { alert('The link for "' + (songs[i].title || 'song ' + (i + 1)) + '" is not a YouTube or Spotify link. Paste it from the Share button, or leave it empty.'); return; }
+  }
+  var total = dvPics.reduce(function (a, s) { return a + s.length; }, 0);
+  if (total > 900000) { alert('These photos are too big together. Remove one or choose smaller ones.'); return; }
+  var rec = dvRec(dvKey);
+  var payload = {
+    date: dvKey, title: t, photos: dvPics.slice(), songs: songs,
+    songTitle: songs.length ? (songs[0].title || '') : '', songLink: songs.length ? (songs[0].link || '') : ''
+  };
+  if (rec && rec.notes) payload.notes = rec.notes;
+  else if (rec && rec.noteEn) { payload.notes = [{ who: 'us', text: rec.noteEn }]; payload.noteEn = rec.noteEn; }
+  if (rec) { await updateItem('days', rec.id, payload); } else { await addItem('days', payload); }
+  dvPlaying = -1; renderDayPage(); renderDays();
+}
+$('dayView').addEventListener('click', safe(async function (e) {
+  var t = e.target; if (!t.closest) return;
+  if (t.closest('[data-dvclose]')) { dvClose(); return; }
+  if (t.closest('[data-dvedit]')) { var ed = $('dvEdit'); if (ed) ed.classList.toggle('on'); return; }
+  if (t.closest('[data-dvcancel]')) { var ed2 = $('dvEdit'); if (ed2) ed2.classList.remove('on'); return; }
+  if (t.closest('[data-dvsave]')) { await dvSave(); return; }
+  if (t.closest('[data-dvaddsong]')) { dvSongs = dvReadSongs(); dvSongs.push({ title: '', link: '' }); dvRenderSongs(); return; }
+  if (t.closest('[data-dvaddnote]')) {
+    var wsel = $('dvNoteWho'), nta = $('dvNoteNew');
+    var txt = nta ? nta.value.trim() : '';
+    if (!txt) { if (nta) nta.focus(); return; }
+    var cur = dvNotes(dvRec(dvKey)).slice();
+    cur.push({ who: wsel ? wsel.value : 'us', text: txt });
+    await dvWriteNotes(cur); return;
+  }
+  var nt = t.closest('[data-dvnote]');
+  if (nt && !t.closest('[data-dvnoterm]')) {
+    var nk = dvKey + ':' + nt.getAttribute('data-dvnote');
+    if (dvOpenNotes[nk]) delete dvOpenNotes[nk]; else dvOpenNotes[nk] = 1;
+    renderDayPage(); return;
+  }
+  var nr = t.closest('[data-dvnoterm]');
+  if (nr) {
+    var lst = dvNotes(dvRec(dvKey)).slice();
+    lst.splice(+nr.getAttribute('data-dvnoterm'), 1);
+    await dvWriteNotes(lst); return;
+  }
+  var sr = t.closest('[data-dvsrm]');
+  if (sr) { dvSongs = dvReadSongs(); dvSongs.splice(+sr.getAttribute('data-dvsrm'), 1); if (!dvSongs.length) dvSongs = [{ title: '', link: '' }]; dvRenderSongs(); return; }
+  var rm = t.closest('[data-dvrm]');
+  if (rm) { dvPics.splice(+rm.getAttribute('data-dvrm'), 1); dvRenderPics(); return; }
+  var pl = t.closest('[data-dvplay]');
+  if (pl && !t.closest('.player')) { var ix = +pl.getAttribute('data-dvplay'); dvPlaying = (dvPlaying === ix ? -1 : ix); renderDayPage(); return; }
+  if (t.closest('[data-dvdel]')) {
+    var rec = dvRec(dvKey); if (!rec) return;
+    await removeItem('days', rec.id); dvClose(); return;
+  }
+}));
+$('dayView').addEventListener('change', safe(async function (e) {
+  if (e.target.id !== 'dvPhotos') return;
+  var files = Array.prototype.slice.call(e.target.files || []);
+  for (var i = 0; i < files.length && dvPics.length < 8; i++) dvPics.push(await shrinkPhoto(files[i], 680, 110000));
+  e.target.value = ''; dvRenderPics();
+}));
+window.addEventListener('popstate', function () {
+  if (document.body.classList.contains('dayopen')) { dvKey = null; document.body.classList.remove('dayopen'); renderDays(); }
+});
+
 </script>
 
 
+<div id="dayView"></div>
 </body>
 </html>
