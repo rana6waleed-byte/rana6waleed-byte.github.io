@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="vanilla" data-mode="light">
+<html lang="en" data-theme="mocha" data-mode="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -854,8 +854,8 @@ $('themes').addEventListener('click', function (e) {
   if (b.id === 'modeBtn') setMode(curMode === 'dark' ? 'light' : 'dark');
   else if (b.getAttribute('data-t')) setTheme(b.getAttribute('data-t'));
 });
-var th0 = 'vanilla', md0 = 'light'; try { th0 = localStorage.getItem('ranMarcelinTheme') || 'vanilla'; md0 = localStorage.getItem('ranMarcelinMode') || 'light'; } catch (e) {}
-if (!THEMES.some(function (t) { return t[0] === th0; })) th0 = 'vanilla';
+var th0 = 'mocha', md0 = 'dark'; try { th0 = localStorage.getItem('ranMarcelinTheme') || 'mocha'; md0 = localStorage.getItem('ranMarcelinMode') || 'dark'; } catch (e) {}
+if (!THEMES.some(function (t) { return t[0] === th0; })) th0 = 'mocha';
 if (md0 !== 'dark') md0 = 'light';
 setTheme(th0); setMode(md0);
 
